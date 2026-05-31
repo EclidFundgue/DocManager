@@ -1,0 +1,27 @@
+import { useUIStore } from "../../stores/uiStore";
+
+export default function ToastContainer() {
+  const { toasts, removeToast } = useUIStore();
+
+  if (toasts.length === 0) return null;
+
+  return (
+    <div className="fixed bottom-4 right-4 z-[100] flex flex-col-reverse gap-2">
+      {toasts.map((toast) => (
+        <div
+          key={toast.id}
+          onClick={() => removeToast(toast.id)}
+          className={`cursor-pointer rounded-lg px-4 py-3 text-sm shadow-lg backdrop-blur-sm transition-all animate-in ${
+            toast.type === "success"
+              ? "bg-green-900/90 text-green-100 border border-green-700/50"
+              : toast.type === "error"
+                ? "bg-red-900/90 text-red-100 border border-red-700/50"
+                : "bg-blue-900/90 text-blue-100 border border-blue-700/50"
+          }`}
+        >
+          {toast.message}
+        </div>
+      ))}
+    </div>
+  );
+}
