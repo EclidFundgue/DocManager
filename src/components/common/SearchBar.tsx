@@ -28,7 +28,7 @@ export default function SearchBar({ value, onChange }: SearchBarProps) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="Search documents... (Ctrl+F)"
-        className="w-full rounded-lg border border-gray-700 bg-gray-800/70 py-2 pl-3 pr-16 text-sm text-gray-200 placeholder-gray-500 outline-none transition-colors focus:border-blue-500 focus:bg-gray-800"
+        className="w-full rounded-lg border border-gray-700 bg-gray-800/70 py-2.5 pl-4 pr-16 text-sm text-gray-200 placeholder-gray-500 outline-none transition-colors focus:border-blue-500 focus:bg-gray-800"
       />
       {/* Search icon on the right */}
       <svg

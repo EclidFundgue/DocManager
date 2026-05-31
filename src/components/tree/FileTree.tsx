@@ -13,14 +13,15 @@ export default function FileTree({ node, depth, onSelect }: FileTreeProps) {
       {depth === 0 && (
         <TreeNode node={node} depth={0} onSelect={onSelect} />
       )}
-      {node.children.map((child) => (
-        <TreeNode
-          key={child.path}
-          node={child}
-          depth={depth + 1}
-          onSelect={onSelect}
-        />
-      ))}
+      {depth > 0 &&
+        node.children.map((child) => (
+          <TreeNode
+            key={child.path}
+            node={child}
+            depth={depth + 1}
+            onSelect={onSelect}
+          />
+        ))}
     </div>
   );
 }

@@ -96,7 +96,7 @@ export default function AppShell() {
         {/* Main panel */}
         <div className="flex flex-1 flex-col overflow-hidden">
           {/* Search bar + filter bar */}
-          <div className="flex items-center gap-3 border-b border-gray-800 px-5 py-3 mt-1">
+          <div className="flex items-center gap-4 border-b border-gray-800 px-6 py-4 mt-2">
             <SearchBar value={filterText} onChange={setFilterText} />
             <TagFilterBar />
           </div>

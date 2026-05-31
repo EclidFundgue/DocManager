@@ -91,12 +91,14 @@ export default function DocumentTable({ documents }: DocumentTableProps) {
         </span>
       </div>
 
-      {/* 2-column card grid */}
+      {/* 2-column card grid — fills top-to-bottom, then left-to-right */}
       <div
         className="px-4 py-3"
         style={{
-          columnCount: 2,
-          columnGap: "16px",
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gridAutoFlow: "column",
+          gap: "16px",
         }}
       >
         {documents.map((doc, index) => (

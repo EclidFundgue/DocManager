@@ -25,14 +25,13 @@ export default function DocumentRow({
           ? "border-blue-500/50 bg-blue-900/20 hover:bg-blue-900/30"
           : "border-gray-800/50"
       }`}
-      style={{ breakInside: "avoid" }}
       onClick={onClick}
       onDoubleClick={onDoubleClick}
       onContextMenu={onContextMenu}
     >
       <div className="flex items-start gap-2.5">
-        {/* Index number */}
-        <span className="mt-0.5 shrink-0 text-[11px] tabular-nums text-gray-600">
+        {/* Index number — fixed width for alignment */}
+        <span className="mt-0.5 w-5 shrink-0 text-right text-[11px] tabular-nums text-gray-600">
           {index + 1}
         </span>
 
