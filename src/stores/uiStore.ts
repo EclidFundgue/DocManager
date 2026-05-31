@@ -6,14 +6,14 @@ interface UIState {
   activeDialog: DialogType;
   dialogData: unknown;
   toasts: ToastMessage[];
-  contextMenu: { x: number; y: number; path: string } | null;
+  contextMenu: { x: number; y: number; path: string; isDir: boolean } | null;
 
   toggleSidebar: () => void;
   openDialog: (type: DialogType, data?: unknown) => void;
   closeDialog: () => void;
   addToast: (toast: Omit<ToastMessage, "id">) => void;
   removeToast: (id: string) => void;
-  openContextMenu: (x: number, y: number, path: string) => void;
+  openContextMenu: (x: number, y: number, path: string, isDir: boolean) => void;
   closeContextMenu: () => void;
 }
 
@@ -44,7 +44,7 @@ export const useUIStore = create<UIState>((set) => ({
 
   removeToast: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 
-  openContextMenu: (x, y, path) => set({ contextMenu: { x, y, path } }),
+  openContextMenu: (x, y, path, isDir) => set({ contextMenu: { x, y, path, isDir } }),
 
   closeContextMenu: () => set({ contextMenu: null }),
 }));

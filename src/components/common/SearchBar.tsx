@@ -22,8 +22,17 @@ export default function SearchBar({ value, onChange }: SearchBarProps) {
 
   return (
     <div className="relative flex-1 max-w-md">
+      <input
+        ref={inputRef}
+        type="text"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder="Search documents... (Ctrl+F)"
+        className="w-full rounded-lg border border-gray-700 bg-gray-800/70 py-2 pl-3 pr-16 text-sm text-gray-200 placeholder-gray-500 outline-none transition-colors focus:border-blue-500 focus:bg-gray-800"
+      />
+      {/* Search icon on the right */}
       <svg
-        className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-500"
+        className="absolute right-8 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-500"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -35,14 +44,6 @@ export default function SearchBar({ value, onChange }: SearchBarProps) {
           d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
         />
       </svg>
-      <input
-        ref={inputRef}
-        type="text"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder="Search documents... (Ctrl+F)"
-        className="w-full rounded-lg border border-gray-700 bg-gray-800/70 py-1.5 pl-8 pr-3 text-sm text-gray-200 placeholder-gray-500 outline-none transition-colors focus:border-blue-500 focus:bg-gray-800"
-      />
       {value && (
         <button
           onClick={() => onChange("")}

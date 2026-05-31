@@ -24,7 +24,7 @@ export interface TreeNode {
   doc_count: number | null;
 }
 
-export type SortColumn = "name" | "modified" | "size";
+export type SortColumn = "name";
 export type SortDirection = "asc" | "desc";
 
 export interface SortConfig {

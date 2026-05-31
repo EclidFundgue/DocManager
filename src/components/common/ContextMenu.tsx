@@ -37,14 +37,14 @@ export default function ContextMenu() {
 
   if (!contextMenu) return null;
 
-  const { x, y, path } = contextMenu;
+  const { x, y, path, isDir } = contextMenu;
 
   // Adjust position so menu doesn't go off-screen
   const menuWidth = 240;
   const adjustedX = Math.min(x, window.innerWidth - menuWidth - 8);
   const adjustedY = Math.min(y, window.innerHeight - 400);
 
-  const items: MenuItem[] = [
+  const fileItems: MenuItem[] = [
     {
       label: "Open in Typora",
       shortcut: "Enter",
@@ -101,7 +101,6 @@ export default function ContextMenu() {
       label: "New Folder",
       shortcut: "Ctrl+Shift+N",
       action: async () => {
-        // Use the parent directory of the selected item
         try {
           const parentDir = path.replace(/\\[^\\]+$/, "");
           await invokeCmd("create_folder", {
@@ -109,7 +108,6 @@ export default function ContextMenu() {
             name: "New Folder",
           });
           addToast({ type: "success", message: "Folder created" });
-          // Refresh
           const { useDocumentStore } = await import("../../stores/documentStore");
           const { useConfigStore } = await import("../../stores/configStore");
           const libPath = useConfigStore.getState().config.library_path!;
@@ -140,6 +138,66 @@ export default function ContextMenu() {
     },
   ];
 
+  const folderItems: MenuItem[] = [
+    {
+      label: "Rename Folder",
+      shortcut: "F2",
+      action: () => {
+        openDialog("rename", { path });
+      },
+    },
+    {
+      label: "New Folder",
+      action: async () => {
+        try {
+          await invokeCmd("create_folder", {
+            parentDir: path,
+            name: "New Folder",
+          });
+          addToast({ type: "success", message: "Folder created" });
+          const { useDocumentStore } = await import("../../stores/documentStore");
+          const { useConfigStore } = await import("../../stores/configStore");
+          const libPath = useConfigStore.getState().config.library_path!;
+          useDocumentStore.getState().fetchTree(libPath);
+        } catch (e) {
+          addToast({ type: "error", message: `Failed to create folder: ${e}` });
+        }
+      },
+    },
+    {
+      label: "New Document",
+      shortcut: "Ctrl+N",
+      action: () => {
+        openDialog("newDocument");
+      },
+    },
+    {
+      label: "",
+      action: () => {},
+      separator: true,
+    },
+    {
+      label: "Delete (Recycle Bin)",
+      shortcut: "Delete",
+      danger: true,
+      action: async () => {
+        try {
+          await invokeCmd("delete_document", { path });
+          addToast({ type: "success", message: "Moved to recycle bin" });
+          const { useDocumentStore } = await import("../../stores/documentStore");
+          const { useConfigStore } = await import("../../stores/configStore");
+          const libPath = useConfigStore.getState().config.library_path!;
+          useDocumentStore.getState().fetchTree(libPath);
+          useDocumentStore.getState().fetchDocuments(libPath);
+        } catch (e) {
+          addToast({ type: "error", message: `Delete failed: ${e}` });
+        }
+      },
+    },
+  ];
+
+  const items = isDir ? folderItems : fileItems;
+
   return (
     <div
       ref={menuRef}
@@ -156,7 +214,7 @@ export default function ContextMenu() {
               item.action();
               closeContextMenu();
             }}
-            className={`flex w-full items-center justify-between px-3 py-1.5 text-[13px] transition-colors hover:bg-gray-800 ${
+            className={`flex w-full items-center justify-between px-4 py-2 text-[13px] transition-colors hover:bg-gray-800 ${
               item.danger ? "text-red-400 hover:text-red-300" : "text-gray-300"
             }`}
           >

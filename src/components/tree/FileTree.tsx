@@ -10,6 +10,9 @@ interface FileTreeProps {
 export default function FileTree({ node, depth, onSelect }: FileTreeProps) {
   return (
     <div>
+      {depth === 0 && (
+        <TreeNode node={node} depth={0} onSelect={onSelect} />
+      )}
       {node.children.map((child) => (
         <TreeNode
           key={child.path}

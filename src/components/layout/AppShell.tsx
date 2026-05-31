@@ -27,10 +27,19 @@ export default function AppShell() {
     fetchTags,
     setFilterText,
   } = useDocumentStore();
-  const { sidebarOpen, activeDialog } = useUIStore();
+  const { sidebarOpen, activeDialog, toggleSidebar } = useUIStore();
 
   // Register global keyboard shortcuts
   useGlobalKeyboard();
+
+  // Disable browser default context menu globally
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      e.preventDefault();
+    };
+    window.addEventListener("contextmenu", handler);
+    return () => window.removeEventListener("contextmenu", handler);
+  }, []);
 
   const libraryPath = config.library_path!;
 
@@ -61,16 +70,7 @@ export default function AppShell() {
   // Sorted documents
   const sortedDocs = [...filteredDocs].sort((a, b) => {
     const dir = sortConfig.direction === "asc" ? 1 : -1;
-    switch (sortConfig.column) {
-      case "name":
-        return a.name.localeCompare(b.name) * dir;
-      case "modified":
-        return a.modified.localeCompare(b.modified) * dir;
-      case "size":
-        return (a.size - b.size) * dir;
-      default:
-        return 0;
-    }
+    return a.name.localeCompare(b.name) * dir;
   });
 
   return (
@@ -80,10 +80,23 @@ export default function AppShell() {
         {/* Sidebar */}
         {sidebarOpen && <Sidebar />}
 
+        {/* Sidebar toggle strip when collapsed */}
+        {!sidebarOpen && (
+          <button
+            onClick={toggleSidebar}
+            className="flex w-4 shrink-0 items-center justify-center border-r border-gray-800 bg-gray-900/50 text-gray-600 transition-colors hover:bg-gray-800 hover:text-gray-400"
+            title="Open sidebar"
+          >
+            <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        )}
+
         {/* Main panel */}
         <div className="flex flex-1 flex-col overflow-hidden">
           {/* Search bar + filter bar */}
-          <div className="flex items-center gap-2 border-b border-gray-800 px-4 py-2">
+          <div className="flex items-center gap-3 border-b border-gray-800 px-5 py-3 mt-1">
             <SearchBar value={filterText} onChange={setFilterText} />
             <TagFilterBar />
           </div>

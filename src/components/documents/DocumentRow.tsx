@@ -1,5 +1,4 @@
 import type { DocumentMeta } from "../../types/document";
-import { formatFileSize, formatDate, truncatePath } from "../../lib/formatters";
 import TagBadge from "../tags/TagBadge";
 
 interface DocumentRowProps {
@@ -20,66 +19,62 @@ export default function DocumentRow({
   onContextMenu,
 }: DocumentRowProps) {
   return (
-    <tr
-      className={`border-b border-gray-800/50 transition-colors hover:bg-gray-800/50 cursor-pointer ${
-        isSelected ? "bg-blue-900/30 hover:bg-blue-900/40" : ""
+    <div
+      className={`mb-3 cursor-pointer rounded-lg border bg-gray-900/30 px-4 py-3 transition-colors hover:bg-gray-800/40 ${
+        isSelected
+          ? "border-blue-500/50 bg-blue-900/20 hover:bg-blue-900/30"
+          : "border-gray-800/50"
       }`}
+      style={{ breakInside: "avoid" }}
       onClick={onClick}
       onDoubleClick={onDoubleClick}
       onContextMenu={onContextMenu}
     >
-      <td className="px-3 py-2 text-right text-[11px] text-gray-600 tabular-nums">
-        {index + 1}
-      </td>
-      <td className="max-w-[300px] px-3 py-2">
-        <div className="flex items-center gap-2">
-          {/* File icon */}
-          <svg
-            className="h-4 w-4 shrink-0 text-blue-400"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-            />
-          </svg>
-          <div className="min-w-0">
-            <p className="truncate font-medium text-gray-200">
-              {doc.title || doc.name}
-            </p>
-            {doc.title && (
-              <p className="truncate text-[11px] text-gray-500">{doc.name}</p>
-            )}
-          </div>
-        </div>
-      </td>
-      <td className="hidden px-3 py-2 text-gray-400 lg:table-cell tabular-nums">
-        {formatFileSize(doc.size)}
-      </td>
-      <td className="hidden px-3 py-2 text-gray-400 sm:table-cell tabular-nums">
-        {formatDate(doc.modified)}
-      </td>
-      <td className="hidden max-w-[200px] px-3 py-2 md:table-cell">
-        <span className="truncate text-[11px] text-gray-500" title={doc.relative_path}>
-          {truncatePath(doc.relative_path, 35)}
+      <div className="flex items-start gap-2.5">
+        {/* Index number */}
+        <span className="mt-0.5 shrink-0 text-[11px] tabular-nums text-gray-600">
+          {index + 1}
         </span>
-      </td>
-      <td className="px-3 py-2">
-        <div className="flex flex-wrap gap-1">
-          {doc.tags.slice(0, 3).map((tag) => (
-            <TagBadge key={tag} tag={tag} small />
-          ))}
-          {doc.tags.length > 3 && (
-            <span className="text-[10px] text-gray-600">
-              +{doc.tags.length - 3}
-            </span>
+
+        {/* File icon */}
+        <svg
+          className="mt-0.5 h-4 w-4 shrink-0 text-blue-400"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={1.5}
+            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+          />
+        </svg>
+
+        {/* Name and meta */}
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[13px] font-medium text-gray-200">
+            {doc.title || doc.name}
+          </p>
+          {doc.title && (
+            <p className="truncate text-[11px] text-gray-500">{doc.name}</p>
+          )}
+
+          {/* Tags */}
+          {doc.tags.length > 0 && (
+            <div className="mt-1.5 flex flex-wrap gap-1">
+              {doc.tags.slice(0, 4).map((tag) => (
+                <TagBadge key={tag} tag={tag} small />
+              ))}
+              {doc.tags.length > 4 && (
+                <span className="text-[10px] text-gray-600">
+                  +{doc.tags.length - 4}
+                </span>
+              )}
+            </div>
           )}
         </div>
-      </td>
-    </tr>
+      </div>
+    </div>
   );
 }

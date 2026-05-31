@@ -28,9 +28,9 @@ export default function Sidebar() {
       {/* Scrollable content */}
       <div className="flex-1 overflow-y-auto">
         {/* File Tree */}
-        <div className="border-b border-gray-800/50">
+        <div className="mb-2">
           <div className="px-3 py-1.5">
-            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+            <h3 className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">
               Folders
             </h3>
           </div>
@@ -43,10 +43,13 @@ export default function Sidebar() {
           )}
         </div>
 
+        {/* Separator */}
+        <div className="mx-3 my-1 border-t border-gray-700" />
+
         {/* Tags */}
         <div>
           <div className="px-3 py-1.5">
-            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+            <h3 className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">
               Tags
             </h3>
           </div>

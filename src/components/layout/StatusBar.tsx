@@ -13,7 +13,7 @@ export default function StatusBar({ totalDocs, filteredDocs }: StatusBarProps) {
   const isFiltered = filteredDocs !== totalDocs;
 
   return (
-    <div className="flex items-center justify-between border-t border-gray-800 bg-gray-900/70 px-4 py-1.5 text-[11px] text-gray-500">
+    <div className="flex items-center justify-between border-t border-gray-800 bg-gray-900/70 px-5 py-2 text-[11px] text-gray-500">
       <div className="flex items-center gap-4">
         <span>
           {isFiltered ? (

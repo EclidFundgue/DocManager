@@ -23,22 +23,21 @@ export default function DocumentTable({ documents }: DocumentTableProps) {
     }
   }
 
-  function handleRowClick(path: string, e: React.MouseEvent) {
+  function handleCardClick(path: string, e: React.MouseEvent) {
     setSelectedPath(path);
     closeContextMenu();
   }
 
-  function handleRowDoubleClick(path: string) {
-    // Open in Typora
+  function handleCardDoubleClick(path: string) {
     import("../../lib/invoke").then(({ invokeCmd }) => {
       invokeCmd("open_in_typora", { path }).catch(() => {});
     });
   }
 
-  function handleRowContextMenu(path: string, e: React.MouseEvent) {
+  function handleCardContextMenu(path: string, e: React.MouseEvent) {
     e.preventDefault();
     setSelectedPath(path);
-    openContextMenu(e.clientX, e.clientY, path);
+    openContextMenu(e.clientX, e.clientY, path, false);
   }
 
   function handleKeyDown(e: React.KeyboardEvent) {
@@ -72,57 +71,46 @@ export default function DocumentTable({ documents }: DocumentTableProps) {
     }
   }
 
-  function SortIcon({ column }: { column: SortColumn }) {
-    if (sortConfig.column !== column) return null;
-    return (
-      <span className="ml-1 inline-block w-3 text-blue-400">
-        {sortConfig.direction === "asc" ? "↑" : "↓"}
-      </span>
-    );
-  }
-
   return (
-    <div className="h-full overflow-auto" onKeyDown={handleKeyDown} tabIndex={0}>
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="sticky top-0 border-b border-gray-800 bg-gray-900/95 text-left text-xs text-gray-400 backdrop-blur-sm">
-            <th className="w-8 px-3 py-2 text-right text-gray-600">#</th>
-            <th
-              className="cursor-pointer px-3 py-2 hover:text-gray-200"
-              onClick={() => handleSort("name")}
-            >
-              Name<SortIcon column="name" />
-            </th>
-            <th
-              className="hidden cursor-pointer px-3 py-2 hover:text-gray-200 lg:table-cell"
-              onClick={() => handleSort("size")}
-            >
-              Size<SortIcon column="size" />
-            </th>
-            <th
-              className="hidden cursor-pointer px-3 py-2 hover:text-gray-200 sm:table-cell"
-              onClick={() => handleSort("modified")}
-            >
-              Modified<SortIcon column="modified" />
-            </th>
-            <th className="hidden px-3 py-2 md:table-cell">Path</th>
-            <th className="px-3 py-2">Tags</th>
-          </tr>
-        </thead>
-        <tbody>
-          {documents.map((doc, index) => (
-            <DocumentRow
-              key={doc.path}
-              doc={doc}
-              index={index}
-              isSelected={selectedPath === doc.path}
-              onClick={(e) => handleRowClick(doc.path, e)}
-              onDoubleClick={() => handleRowDoubleClick(doc.path)}
-              onContextMenu={(e) => handleRowContextMenu(doc.path, e)}
-            />
-          ))}
-        </tbody>
-      </table>
+    <div className="h-full overflow-auto outline-none" onKeyDown={handleKeyDown} tabIndex={0}>
+      {/* Sort bar */}
+      <div className="sticky top-0 z-10 flex items-center border-b border-gray-800 bg-gray-950/95 px-5 py-2.5 text-xs text-gray-400 backdrop-blur-sm">
+        <button
+          onClick={() => handleSort("name")}
+          className="flex items-center gap-1 transition-colors hover:text-gray-200"
+        >
+          Name
+          {sortConfig.column === "name" && (
+            <span className="text-blue-400">
+              {sortConfig.direction === "asc" ? "↑" : "↓"}
+            </span>
+          )}
+        </button>
+        <span className="ml-auto text-gray-600 tabular-nums">
+          {documents.length} document{documents.length !== 1 ? "s" : ""}
+        </span>
+      </div>
+
+      {/* 2-column card grid */}
+      <div
+        className="px-4 py-3"
+        style={{
+          columnCount: 2,
+          columnGap: "16px",
+        }}
+      >
+        {documents.map((doc, index) => (
+          <DocumentRow
+            key={doc.path}
+            doc={doc}
+            index={index}
+            isSelected={selectedPath === doc.path}
+            onClick={(e) => handleCardClick(doc.path, e)}
+            onDoubleClick={() => handleCardDoubleClick(doc.path)}
+            onContextMenu={(e) => handleCardContextMenu(doc.path, e)}
+          />
+        ))}
+      </div>
     </div>
   );
 }

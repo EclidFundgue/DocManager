@@ -34,7 +34,7 @@ export const useDocumentStore = create<DocumentState>((set, get) => ({
   selectedPath: null,
   filterText: "",
   filterTags: [],
-  sortConfig: { column: "modified", direction: "desc" },
+  sortConfig: { column: "name", direction: "asc" },
   currentDir: "",
   isLoading: false,
   error: null,

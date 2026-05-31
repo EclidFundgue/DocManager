@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { TreeNode as TreeNodeType } from "../../types/document";
 import { useDocumentStore } from "../../stores/documentStore";
+import { useUIStore } from "../../stores/uiStore";
 import FileTree from "./FileTree";
 
 interface TreeNodeProps {
@@ -12,6 +13,7 @@ interface TreeNodeProps {
 export default function TreeNode({ node, depth, onSelect }: TreeNodeProps) {
   const [expanded, setExpanded] = useState(depth < 1);
   const { setCurrentDir, selectedPath, setSelectedPath } = useDocumentStore();
+  const { openContextMenu } = useUIStore();
 
   function handleClick() {
     if (node.is_dir) {
@@ -32,18 +34,25 @@ export default function TreeNode({ node, depth, onSelect }: TreeNodeProps) {
     }
   }
 
+  function handleContextMenu(e: React.MouseEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+    openContextMenu(e.clientX, e.clientY, node.path, node.is_dir);
+  }
+
   const isSelected = selectedPath === node.path;
-  const paddingLeft = 12 + depth * 16;
+  const paddingLeft = 12 + depth * 8;
 
   return (
     <div>
       <div
-        className={`flex cursor-pointer items-center gap-1.5 py-1 pr-2 text-[13px] transition-colors hover:bg-gray-800/60 ${
+        className={`flex cursor-pointer items-center gap-1.5 py-1.5 pr-2 text-[13px] transition-colors hover:bg-gray-800/60 ${
           isSelected ? "bg-blue-900/30 text-blue-300" : "text-gray-300"
         }`}
         style={{ paddingLeft: `${paddingLeft}px` }}
         onClick={handleClick}
         onDoubleClick={handleDoubleClick}
+        onContextMenu={handleContextMenu}
       >
         {/* Expand/collapse icon for directories */}
         {node.is_dir ? (
