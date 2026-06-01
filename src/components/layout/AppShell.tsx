@@ -74,7 +74,7 @@ export default function AppShell() {
   });
 
   return (
-    <div className="flex h-screen w-screen flex-col bg-gray-950">
+    <div className="flex h-screen w-screen flex-col bg-gray-900">
       {/* Main content area */}
       <div className="flex flex-1 overflow-hidden">
         {/* Sidebar */}
@@ -84,7 +84,7 @@ export default function AppShell() {
         {!sidebarOpen && (
           <button
             onClick={toggleSidebar}
-            className="flex w-4 shrink-0 items-center justify-center border-r border-gray-800 bg-gray-900/50 text-gray-600 transition-colors hover:bg-gray-800 hover:text-gray-400"
+            className="flex w-4 shrink-0 items-center justify-center border-r border-gray-700 bg-gray-800/50 text-gray-500 transition-colors hover:bg-gray-700 hover:text-gray-300"
             title="Open sidebar"
           >
             <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -97,7 +97,7 @@ export default function AppShell() {
         <div className="flex flex-1 flex-col overflow-hidden">
           {/* Search bar + filter bar */}
           <div
-            className="flex items-center border-b border-gray-800"
+            className="flex items-center border-b border-gray-700"
             style={{ gap: "16px", padding: "16px 24px", marginTop: "8px" }}
           >
             <SearchBar value={filterText} onChange={setFilterText} />

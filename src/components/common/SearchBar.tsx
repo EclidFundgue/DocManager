@@ -28,12 +28,12 @@ export default function SearchBar({ value, onChange }: SearchBarProps) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="Search documents... (Ctrl+F)"
-        className="w-full rounded-lg border border-gray-700 bg-gray-800/70 text-sm text-gray-200 placeholder-gray-500 outline-none transition-colors focus:border-blue-500 focus:bg-gray-800"
+        className="w-full rounded-lg border border-gray-600 bg-gray-700/70 text-sm text-gray-100 placeholder-gray-400 outline-none transition-colors focus:border-blue-500 focus:bg-gray-700"
         style={{ padding: "10px 64px 10px 16px" }}
       />
       {/* Search icon on the right */}
       <svg
-        className="absolute right-8 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-500"
+        className="absolute right-8 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -48,7 +48,7 @@ export default function SearchBar({ value, onChange }: SearchBarProps) {
       {value && (
         <button
           onClick={() => onChange("")}
-          className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300"
+          className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200"
         >
           <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

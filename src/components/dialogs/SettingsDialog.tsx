@@ -84,7 +84,7 @@ export default function SettingsDialog() {
         {/* Typora Path */}
         <div>
           <label
-            className="block text-sm text-gray-300"
+            className="block text-sm text-gray-200"
             style={{ marginBottom: "8px" }}
           >
             Typora Executable
@@ -94,12 +94,12 @@ export default function SettingsDialog() {
               type="text"
               value={typoraPath}
               onChange={(e) => setTyporaPath(e.target.value)}
-              className="flex-1 rounded-lg border border-gray-600 bg-gray-800 text-sm text-gray-100 outline-none focus:border-blue-500"
+              className="flex-1 rounded-lg border border-gray-500 bg-gray-700 text-sm text-gray-100 outline-none focus:border-blue-500"
               style={{ padding: "8px 16px" }}
             />
             <button
               onClick={handleSelectTypora}
-              className="rounded-lg bg-gray-700 text-sm text-gray-200 hover:bg-gray-600"
+              className="rounded-lg bg-gray-600 text-sm text-gray-100 hover:bg-gray-500"
               style={{ padding: "8px 16px" }}
             >
               Browse
@@ -110,7 +110,7 @@ export default function SettingsDialog() {
         {/* Library Path */}
         <div>
           <label
-            className="block text-sm text-gray-300"
+            className="block text-sm text-gray-200"
             style={{ marginBottom: "8px" }}
           >
             Document Library
@@ -120,12 +120,12 @@ export default function SettingsDialog() {
               type="text"
               value={libraryPath}
               onChange={(e) => setLibraryPath(e.target.value)}
-              className="flex-1 rounded-lg border border-gray-600 bg-gray-800 text-sm text-gray-100 outline-none focus:border-blue-500"
+              className="flex-1 rounded-lg border border-gray-500 bg-gray-700 text-sm text-gray-100 outline-none focus:border-blue-500"
               style={{ padding: "8px 16px" }}
             />
             <button
               onClick={handleSelectLibrary}
-              className="rounded-lg bg-gray-700 text-sm text-gray-200 hover:bg-gray-600"
+              className="rounded-lg bg-gray-600 text-sm text-gray-100 hover:bg-gray-500"
               style={{ padding: "8px 16px" }}
             >
               Browse
@@ -136,7 +136,7 @@ export default function SettingsDialog() {
         {/* Config Directory (read-only) */}
         <div>
           <label
-            className="block text-sm text-gray-400"
+            className="block text-sm text-gray-300"
             style={{ marginBottom: "8px" }}
           >
             Config Directory (set via <code className="text-xs text-blue-400">DM_CONFIG_DIR</code> env var)
@@ -145,7 +145,7 @@ export default function SettingsDialog() {
             type="text"
             value={configDir || "Loading..."}
             readOnly
-            className="w-full rounded-lg border border-gray-700 bg-gray-800/50 text-sm text-gray-500 outline-none"
+            className="w-full rounded-lg border border-gray-600 bg-gray-700/50 text-sm text-gray-400 outline-none"
             style={{ padding: "8px 16px" }}
           />
         </div>
@@ -154,7 +154,7 @@ export default function SettingsDialog() {
         <div className="flex justify-end" style={{ gap: "12px" }}>
           <button
             onClick={closeDialog}
-            className="rounded-lg bg-gray-700 text-sm text-gray-300 hover:bg-gray-600"
+            className="rounded-lg bg-gray-600 text-sm text-gray-200 hover:bg-gray-500"
             style={{ padding: "8px 20px" }}
           >
             Cancel

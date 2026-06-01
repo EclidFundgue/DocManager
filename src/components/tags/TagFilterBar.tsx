@@ -8,7 +8,7 @@ export default function TagFilterBar() {
 
   return (
     <div className="flex items-center" style={{ gap: "4px" }}>
-      <span className="text-[11px] text-gray-500">Filtered by:</span>
+      <span className="text-[11px] text-gray-400">Filtered by:</span>
       {filterTags.map((tag) => (
         <TagBadge
           key={tag}
@@ -19,7 +19,7 @@ export default function TagFilterBar() {
       ))}
       <button
         onClick={clearFilters}
-        className="text-[11px] text-gray-500 transition-colors hover:text-gray-300"
+        className="text-[11px] text-gray-400 transition-colors hover:text-gray-200"
         style={{ marginLeft: "4px" }}
       >
         Clear all

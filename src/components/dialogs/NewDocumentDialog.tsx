@@ -58,7 +58,7 @@ export default function NewDocumentDialog() {
 
         <div>
           <label
-            className="block text-xs text-gray-500"
+            className="block text-xs text-gray-400"
             style={{ marginBottom: "4px" }}
           >
             Parent directory: {parentDir}
@@ -69,12 +69,12 @@ export default function NewDocumentDialog() {
             onChange={(e) => setName(e.target.value)}
             placeholder="document-name.md"
             autoFocus
-            className="w-full rounded-lg border border-gray-600 bg-gray-800 text-sm text-gray-100 placeholder-gray-500 outline-none focus:border-blue-500"
+            className="w-full rounded-lg border border-gray-500 bg-gray-700 text-sm text-gray-100 placeholder-gray-400 outline-none focus:border-blue-500"
             style={{ padding: "8px 12px" }}
           />
         </div>
 
-        <p className="text-[11px] text-gray-600">
+        <p className="text-[11px] text-gray-500">
           A new Markdown file will be created with YAML frontmatter template.
           The <code>.md</code> extension will be added automatically if omitted.
         </p>
@@ -82,7 +82,7 @@ export default function NewDocumentDialog() {
         <div className="flex justify-end" style={{ gap: "12px" }}>
           <button
             onClick={closeDialog}
-            className="rounded-lg bg-gray-700 text-sm text-gray-300 hover:bg-gray-600"
+            className="rounded-lg bg-gray-600 text-sm text-gray-200 hover:bg-gray-500"
             style={{ padding: "6px 16px" }}
           >
             Cancel

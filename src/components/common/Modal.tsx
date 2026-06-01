@@ -20,11 +20,11 @@ export default function Modal({ children, onClose }: ModalProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/10 backdrop-blur-sm"
         onClick={onClose}
       />
       {/* Content */}
-      <div className="relative rounded-xl border border-gray-700 bg-gray-900 shadow-2xl">
+      <div className="relative rounded-xl border border-gray-600 bg-gray-800 shadow-2xl">
         {children}
       </div>
     </div>

@@ -62,7 +62,7 @@ export default function RenameDialog() {
 
         <div>
           <label
-            className="block text-xs text-gray-500"
+            className="block text-xs text-gray-400"
             style={{ marginBottom: "4px" }}
           >
             Current: {currentName}
@@ -73,7 +73,7 @@ export default function RenameDialog() {
             onChange={(e) => setNewName(e.target.value)}
             placeholder="New name"
             autoFocus
-            className="w-full rounded-lg border border-gray-600 bg-gray-800 text-sm text-gray-100 outline-none focus:border-blue-500"
+            className="w-full rounded-lg border border-gray-500 bg-gray-700 text-sm text-gray-100 outline-none focus:border-blue-500"
             style={{ padding: "8px 12px" }}
             onFocus={(e) => {
               // Select the name without extension
@@ -90,7 +90,7 @@ export default function RenameDialog() {
         <div className="flex justify-end" style={{ gap: "12px" }}>
           <button
             onClick={closeDialog}
-            className="rounded-lg bg-gray-700 text-sm text-gray-300 hover:bg-gray-600"
+            className="rounded-lg bg-gray-600 text-sm text-gray-200 hover:bg-gray-500"
             style={{ padding: "6px 16px" }}
           >
             Cancel

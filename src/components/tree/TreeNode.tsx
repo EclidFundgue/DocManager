@@ -46,8 +46,8 @@ export default function TreeNode({ node, depth, onSelect }: TreeNodeProps) {
   return (
     <div>
       <div
-        className={`flex cursor-pointer items-center text-[13px] transition-colors hover:bg-gray-800/60 ${
-          isSelected ? "bg-blue-900/30 text-blue-300" : "text-gray-300"
+        className={`flex cursor-pointer items-center text-[13px] transition-colors hover:bg-gray-700/60 ${
+          isSelected ? "bg-blue-900/30 text-blue-300" : "text-gray-200"
         }`}
         style={{
           paddingLeft: `${paddingLeft}px`,
@@ -64,7 +64,7 @@ export default function TreeNode({ node, depth, onSelect }: TreeNodeProps) {
         {/* Expand/collapse icon for directories */}
         {node.is_dir ? (
           <svg
-            className={`h-3 w-3 shrink-0 text-gray-500 transition-transform ${
+            className={`h-3 w-3 shrink-0 text-gray-400 transition-transform ${
               expanded ? "rotate-90" : ""
             }`}
             fill="none"
@@ -114,7 +114,7 @@ export default function TreeNode({ node, depth, onSelect }: TreeNodeProps) {
 
         {/* Doc count badge */}
         {node.is_dir && node.doc_count !== null && node.doc_count! > 0 && (
-          <span className="ml-auto shrink-0 text-[10px] text-gray-600 tabular-nums">
+          <span className="ml-auto shrink-0 text-[10px] text-gray-500 tabular-nums">
             {node.doc_count}
           </span>
         )}

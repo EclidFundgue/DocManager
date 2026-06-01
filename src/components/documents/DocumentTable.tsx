@@ -75,12 +75,12 @@ export default function DocumentTable({ documents }: DocumentTableProps) {
     <div className="h-full overflow-auto outline-none" onKeyDown={handleKeyDown} tabIndex={0}>
       {/* Sort bar */}
       <div
-        className="sticky top-0 z-10 flex items-center border-b border-gray-800 bg-gray-950/95 text-xs text-gray-400 backdrop-blur-sm"
-        style={{ padding: "10px 20px" }}
+        className="sticky top-0 z-10 flex items-center border-b border-gray-700 bg-gray-900/95 text-xs text-gray-300 backdrop-blur-sm"
+        style={{ padding: "8px 16px" }}
       >
         <button
           onClick={() => handleSort("name")}
-          className="flex items-center transition-colors hover:text-gray-200"
+          className="flex items-center transition-colors hover:text-gray-100"
           style={{ gap: "4px" }}
         >
           Name
@@ -90,7 +90,7 @@ export default function DocumentTable({ documents }: DocumentTableProps) {
             </span>
           )}
         </button>
-        <span className="ml-auto text-gray-600 tabular-nums">
+        <span className="ml-auto text-gray-500 tabular-nums">
           {documents.length} document{documents.length !== 1 ? "s" : ""}
         </span>
       </div>
@@ -100,9 +100,10 @@ export default function DocumentTable({ documents }: DocumentTableProps) {
         style={{
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
+          gridTemplateRows: `repeat(${Math.ceil(documents.length / 2)}, max-content)`,
           gridAutoFlow: "column",
-          gap: "16px",
-          padding: "12px 16px",
+          gap: "6px",
+          padding: "4px 16px",
         }}
       >
         {documents.map((doc, index) => (

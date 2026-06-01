@@ -94,7 +94,7 @@ export default function FirstRunDialog({ isOpen }: FirstRunDialogProps) {
           <h1 className="text-2xl font-bold text-white">
             Welcome to Document Manager
           </h1>
-          <p className="text-sm text-gray-400" style={{ marginTop: "12px" }}>
+          <p className="text-sm text-gray-300" style={{ marginTop: "12px" }}>
             Let's set up a few things before we get started.
           </p>
         </div>
@@ -102,7 +102,7 @@ export default function FirstRunDialog({ isOpen }: FirstRunDialogProps) {
         {/* Typora Path */}
         <div>
           <label
-            className="block text-sm font-medium text-gray-300"
+            className="block text-sm font-medium text-gray-200"
             style={{ marginBottom: "12px" }}
           >
             Typora Executable Path
@@ -116,18 +116,18 @@ export default function FirstRunDialog({ isOpen }: FirstRunDialogProps) {
                 setTyporaValid(null);
               }}
               placeholder="C:\Program Files\Typora\Typora.exe"
-              className={`flex-1 rounded-lg border bg-gray-800 text-sm text-gray-100 placeholder-gray-500 outline-none transition-colors ${
+              className={`flex-1 rounded-lg border bg-gray-700 text-sm text-gray-100 placeholder-gray-400 outline-none transition-colors ${
                 typoraValid === false
                   ? "border-red-500"
                   : typoraValid === true
                     ? "border-green-500"
-                    : "border-gray-600 focus:border-blue-500"
+                    : "border-gray-500 focus:border-blue-500"
               }`}
               style={{ padding: "10px 16px" }}
             />
             <button
               onClick={handleSelectTypora}
-              className="rounded-lg bg-gray-700 text-sm text-gray-200 transition-colors hover:bg-gray-600"
+              className="rounded-lg bg-gray-600 text-sm text-gray-100 transition-colors hover:bg-gray-500"
               style={{ padding: "10px 20px" }}
             >
               Browse
@@ -144,7 +144,7 @@ export default function FirstRunDialog({ isOpen }: FirstRunDialogProps) {
         {/* Library Path */}
         <div>
           <label
-            className="block text-sm font-medium text-gray-300"
+            className="block text-sm font-medium text-gray-200"
             style={{ marginBottom: "12px" }}
           >
             Document Library Folder
@@ -155,12 +155,12 @@ export default function FirstRunDialog({ isOpen }: FirstRunDialogProps) {
               value={libraryPath}
               onChange={(e) => setLibraryPath(e.target.value)}
               placeholder="C:\Users\...\Documents\Notes"
-              className="flex-1 rounded-lg border border-gray-600 bg-gray-800 text-sm text-gray-100 placeholder-gray-500 outline-none transition-colors focus:border-blue-500"
+              className="flex-1 rounded-lg border border-gray-500 bg-gray-700 text-sm text-gray-100 placeholder-gray-400 outline-none transition-colors focus:border-blue-500"
               style={{ padding: "10px 16px" }}
             />
             <button
               onClick={handleSelectLibrary}
-              className="rounded-lg bg-gray-700 text-sm text-gray-200 transition-colors hover:bg-gray-600"
+              className="rounded-lg bg-gray-600 text-sm text-gray-100 transition-colors hover:bg-gray-500"
               style={{ padding: "10px 20px" }}
             >
               Browse

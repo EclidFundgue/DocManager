@@ -8,18 +8,18 @@ export default function Sidebar() {
   const { toggleSidebar } = useUIStore();
 
   return (
-    <div className="flex w-[260px] shrink-0 flex-col border-r border-gray-800 bg-gray-900/50">
+    <div className="flex w-[260px] shrink-0 flex-col border-r border-gray-700 bg-gray-800/50">
       {/* Sidebar header */}
       <div
-        className="flex items-center justify-between border-b border-gray-800"
+        className="flex items-center justify-between border-b border-gray-700"
         style={{ padding: "8px 12px" }}
       >
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-300">
           Explorer
         </h2>
         <button
           onClick={toggleSidebar}
-          className="rounded text-gray-500 transition-colors hover:bg-gray-700 hover:text-gray-300"
+          className="rounded text-gray-400 transition-colors hover:bg-gray-600 hover:text-gray-200"
           style={{ padding: "4px" }}
           title="Close sidebar"
         >
@@ -34,7 +34,7 @@ export default function Sidebar() {
         {/* File Tree */}
         <div style={{ marginBottom: "8px" }}>
           <div style={{ padding: "6px 12px" }}>
-            <h3 className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">
+            <h3 className="text-[11px] font-semibold uppercase tracking-widest text-gray-300">
               Folders
             </h3>
           </div>
@@ -49,14 +49,14 @@ export default function Sidebar() {
 
         {/* Separator */}
         <div
-          className="border-t border-gray-700"
+          className="border-t border-gray-600"
           style={{ margin: "4px 12px" }}
         />
 
         {/* Tags */}
         <div>
           <div style={{ padding: "6px 12px" }}>
-            <h3 className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">
+            <h3 className="text-[11px] font-semibold uppercase tracking-widest text-gray-300">
               Tags
             </h3>
           </div>

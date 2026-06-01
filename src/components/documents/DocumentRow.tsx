@@ -20,20 +20,20 @@ export default function DocumentRow({
 }: DocumentRowProps) {
   return (
     <div
-      className={`cursor-pointer rounded-lg border bg-gray-900/30 transition-colors hover:bg-gray-800/40 ${
+      className={`cursor-pointer rounded-lg border bg-gray-800/30 transition-colors hover:bg-gray-700/40 ${
         isSelected
           ? "border-blue-500/50 bg-blue-900/20 hover:bg-blue-900/30"
-          : "border-gray-800/50"
+          : "border-gray-700/50"
       }`}
-      style={{ marginBottom: "12px", padding: "12px 16px", userSelect: "none" }}
+      style={{ padding: "6px 10px", userSelect: "none" }}
       onClick={onClick}
       onDoubleClick={onDoubleClick}
       onContextMenu={onContextMenu}
     >
-      <div className="flex items-start" style={{ gap: "10px" }}>
+      <div className="flex items-start" style={{ gap: "8px" }}>
         {/* Index number — fixed width for alignment */}
         <span
-          className="w-5 shrink-0 text-right text-[11px] tabular-nums text-gray-600"
+          className="w-5 shrink-0 text-right text-[11px] tabular-nums text-gray-500"
           style={{ marginTop: "2px" }}
         >
           {index + 1}
@@ -57,21 +57,21 @@ export default function DocumentRow({
 
         {/* Name and meta */}
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[13px] font-medium text-gray-200">
+          <p className="truncate text-[13px] font-medium text-gray-100">
             {doc.title || doc.name}
           </p>
           {doc.title && (
-            <p className="truncate text-[11px] text-gray-500">{doc.name}</p>
+            <p className="truncate text-[11px] text-gray-400">{doc.name}</p>
           )}
 
           {/* Tags */}
           {doc.tags.length > 0 && (
-            <div className="flex flex-wrap" style={{ marginTop: "6px", gap: "4px" }}>
+            <div className="flex flex-wrap" style={{ marginTop: "4px", gap: "3px" }}>
               {doc.tags.slice(0, 4).map((tag) => (
                 <TagBadge key={tag} tag={tag} small />
               ))}
               {doc.tags.length > 4 && (
-                <span className="text-[10px] text-gray-600">
+                <span className="text-[10px] text-gray-500">
                   +{doc.tags.length - 4}
                 </span>
               )}

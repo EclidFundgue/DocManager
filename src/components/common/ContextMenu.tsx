@@ -201,12 +201,12 @@ export default function ContextMenu() {
   return (
     <div
       ref={menuRef}
-      className="fixed z-[80] min-w-[220px] rounded-lg border border-gray-700 bg-gray-900 shadow-2xl backdrop-blur-sm"
+      className="fixed z-[80] min-w-[220px] rounded-lg border border-gray-600 bg-gray-800 shadow-2xl backdrop-blur-sm"
       style={{ left: adjustedX, top: adjustedY, paddingTop: "4px", paddingBottom: "4px" }}
     >
       {items.map((item, i) =>
         item.separator ? (
-          <div key={i} className="border-t border-gray-800" style={{ margin: "4px 0" }} />
+          <div key={i} className="border-t border-gray-700" style={{ margin: "4px 0" }} />
         ) : (
           <button
             key={i}
@@ -214,14 +214,14 @@ export default function ContextMenu() {
               item.action();
               closeContextMenu();
             }}
-            className={`flex w-full items-center justify-between text-[13px] transition-colors hover:bg-gray-800 ${
-              item.danger ? "text-red-400 hover:text-red-300" : "text-gray-300"
+            className={`flex w-full items-center justify-between text-[13px] transition-colors hover:bg-gray-700 ${
+              item.danger ? "text-red-400 hover:text-red-300" : "text-gray-200"
             }`}
             style={{ padding: "8px 16px" }}
           >
             <span>{item.label}</span>
             {item.shortcut && (
-              <span className="text-[11px] text-gray-600" style={{ marginLeft: "16px" }}>
+              <span className="text-[11px] text-gray-500" style={{ marginLeft: "16px" }}>
                 {item.shortcut}
               </span>
             )}
