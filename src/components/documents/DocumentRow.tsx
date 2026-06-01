@@ -25,7 +25,7 @@ export default function DocumentRow({
           ? "border-blue-500/50 bg-blue-900/20 hover:bg-blue-900/30"
           : "border-gray-800/50"
       }`}
-      style={{ marginBottom: "12px", padding: "12px 16px" }}
+      style={{ marginBottom: "12px", padding: "12px 16px", userSelect: "none" }}
       onClick={onClick}
       onDoubleClick={onDoubleClick}
       onContextMenu={onContextMenu}

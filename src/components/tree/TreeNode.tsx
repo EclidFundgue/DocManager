@@ -55,6 +55,7 @@ export default function TreeNode({ node, depth, onSelect }: TreeNodeProps) {
           paddingBottom: "6px",
           paddingRight: "8px",
           gap: "6px",
+          userSelect: "none",
         }}
         onClick={handleClick}
         onDoubleClick={handleDoubleClick}
