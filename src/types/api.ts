@@ -4,6 +4,7 @@ export type DialogType =
   | "newDocument"
   | "rename"
   | "move"
+  | "editTags"
   | null;
 
 export interface ToastMessage {

@@ -40,6 +40,7 @@ pub fn run() {
             typora::validate_typora_path,
             tree::get_directory_tree_command,
             tags::get_all_tags_command,
+            tags::set_tags_command,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Document Manager");

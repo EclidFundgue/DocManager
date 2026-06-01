@@ -84,6 +84,18 @@ export default function ContextMenu() {
       separator: true,
     },
     {
+      label: "Edit Tags",
+      action: () => {
+        const doc = useDocumentStore.getState().documents.find(
+          (d) => d.path === path,
+        );
+        openDialog("editTags", {
+          path,
+          tags: doc?.tags || [],
+        });
+      },
+    },
+    {
       label: "Rename",
       shortcut: "F2",
       action: () => {

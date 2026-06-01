@@ -11,6 +11,7 @@ import ContextMenu from "../common/ContextMenu";
 import SettingsDialog from "../dialogs/SettingsDialog";
 import NewDocumentDialog from "../dialogs/NewDocumentDialog";
 import RenameDialog from "../dialogs/RenameDialog";
+import EditTagsDialog from "../dialogs/EditTagsDialog";
 import SearchBar from "../common/SearchBar";
 import EmptyState from "../common/EmptyState";
 
@@ -143,6 +144,7 @@ export default function AppShell() {
       {activeDialog === "settings" && <SettingsDialog />}
       {activeDialog === "newDocument" && <NewDocumentDialog />}
       {activeDialog === "rename" && <RenameDialog />}
+      {activeDialog === "editTags" && <EditTagsDialog />}
     </div>
   );
 }
