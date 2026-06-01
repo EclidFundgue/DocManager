@@ -6,7 +6,7 @@ interface EmptyStateProps {
 export default function EmptyState({ title, description }: EmptyStateProps) {
   return (
     <div className="flex h-full items-center justify-center">
-      <div className="flex flex-col items-center gap-3 text-center">
+      <div className="flex flex-col items-center text-center" style={{ gap: "12px" }}>
         <svg
           className="h-12 w-12 text-gray-600"
           fill="none"
@@ -23,7 +23,7 @@ export default function EmptyState({ title, description }: EmptyStateProps) {
         <div>
           <p className="text-sm font-medium text-gray-400">{title}</p>
           {description && (
-            <p className="mt-1 text-xs text-gray-600">{description}</p>
+            <p className="text-xs text-gray-600" style={{ marginTop: "4px" }}>{description}</p>
           )}
         </div>
       </div>

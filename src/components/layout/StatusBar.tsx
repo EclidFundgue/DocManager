@@ -13,8 +13,11 @@ export default function StatusBar({ totalDocs, filteredDocs }: StatusBarProps) {
   const isFiltered = filteredDocs !== totalDocs;
 
   return (
-    <div className="flex items-center justify-between border-t border-gray-800 bg-gray-900/70 px-5 py-2 text-[11px] text-gray-500">
-      <div className="flex items-center gap-4">
+    <div
+      className="flex items-center justify-between border-t border-gray-800 bg-gray-900/70 text-[11px] text-gray-500"
+      style={{ padding: "8px 20px" }}
+    >
+      <div className="flex items-center" style={{ gap: "16px" }}>
         <span>
           {isFiltered ? (
             <>
@@ -36,7 +39,7 @@ export default function StatusBar({ totalDocs, filteredDocs }: StatusBarProps) {
         )}
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center" style={{ gap: "12px" }}>
         <button
           onClick={() => openDialog("settings")}
           className="transition-colors hover:text-gray-300"

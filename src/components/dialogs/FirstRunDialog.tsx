@@ -85,23 +85,29 @@ export default function FirstRunDialog({ isOpen }: FirstRunDialogProps) {
 
   return (
     <Modal>
-      <div className="flex w-[600px] flex-col gap-8 p-10">
+      <div
+        className="flex flex-col"
+        style={{ width: "720px", padding: "64px", gap: "40px" }}
+      >
         {/* Header */}
         <div className="text-center">
           <h1 className="text-2xl font-bold text-white">
             Welcome to Document Manager
           </h1>
-          <p className="mt-3 text-sm text-gray-400">
+          <p className="text-sm text-gray-400" style={{ marginTop: "12px" }}>
             Let's set up a few things before we get started.
           </p>
         </div>
 
         {/* Typora Path */}
         <div>
-          <label className="mb-3 block text-sm font-medium text-gray-300">
+          <label
+            className="block text-sm font-medium text-gray-300"
+            style={{ marginBottom: "12px" }}
+          >
             Typora Executable Path
           </label>
-          <div className="flex gap-2">
+          <div className="flex" style={{ gap: "8px" }}>
             <input
               type="text"
               value={typoraPath}
@@ -110,45 +116,52 @@ export default function FirstRunDialog({ isOpen }: FirstRunDialogProps) {
                 setTyporaValid(null);
               }}
               placeholder="C:\Program Files\Typora\Typora.exe"
-              className={`flex-1 rounded-lg border bg-gray-800 px-4 py-2.5 text-sm text-gray-100 placeholder-gray-500 outline-none transition-colors ${
+              className={`flex-1 rounded-lg border bg-gray-800 text-sm text-gray-100 placeholder-gray-500 outline-none transition-colors ${
                 typoraValid === false
                   ? "border-red-500"
                   : typoraValid === true
                     ? "border-green-500"
                     : "border-gray-600 focus:border-blue-500"
               }`}
+              style={{ padding: "10px 16px" }}
             />
             <button
               onClick={handleSelectTypora}
-              className="rounded-lg bg-gray-700 px-5 py-2.5 text-sm text-gray-200 transition-colors hover:bg-gray-600"
+              className="rounded-lg bg-gray-700 text-sm text-gray-200 transition-colors hover:bg-gray-600"
+              style={{ padding: "10px 20px" }}
             >
               Browse
             </button>
           </div>
           {typoraValid === false && (
-            <p className="mt-1.5 text-xs text-red-400">Executable not found</p>
+            <p className="text-xs text-red-400" style={{ marginTop: "6px" }}>Executable not found</p>
           )}
           {typoraValid === true && (
-            <p className="mt-1.5 text-xs text-green-400">Valid executable</p>
+            <p className="text-xs text-green-400" style={{ marginTop: "6px" }}>Valid executable</p>
           )}
         </div>
 
         {/* Library Path */}
         <div>
-          <label className="mb-3 block text-sm font-medium text-gray-300">
+          <label
+            className="block text-sm font-medium text-gray-300"
+            style={{ marginBottom: "12px" }}
+          >
             Document Library Folder
           </label>
-          <div className="flex gap-2">
+          <div className="flex" style={{ gap: "8px" }}>
             <input
               type="text"
               value={libraryPath}
               onChange={(e) => setLibraryPath(e.target.value)}
               placeholder="C:\Users\...\Documents\Notes"
-              className="flex-1 rounded-lg border border-gray-600 bg-gray-800 px-4 py-2.5 text-sm text-gray-100 placeholder-gray-500 outline-none transition-colors focus:border-blue-500"
+              className="flex-1 rounded-lg border border-gray-600 bg-gray-800 text-sm text-gray-100 placeholder-gray-500 outline-none transition-colors focus:border-blue-500"
+              style={{ padding: "10px 16px" }}
             />
             <button
               onClick={handleSelectLibrary}
-              className="rounded-lg bg-gray-700 px-5 py-2.5 text-sm text-gray-200 transition-colors hover:bg-gray-600"
+              className="rounded-lg bg-gray-700 text-sm text-gray-200 transition-colors hover:bg-gray-600"
+              style={{ padding: "10px 20px" }}
             >
               Browse
             </button>
@@ -156,7 +169,10 @@ export default function FirstRunDialog({ isOpen }: FirstRunDialogProps) {
         </div>
 
         {/* Info */}
-        <div className="rounded-lg border border-blue-500/20 bg-blue-500/10 p-4">
+        <div
+          className="rounded-lg border border-blue-500/20 bg-blue-500/10"
+          style={{ padding: "16px" }}
+        >
           <p className="text-xs text-blue-300">
             You can change these settings later from the Settings dialog (Ctrl+,).
             All configuration is stored locally next to the application.
@@ -167,7 +183,13 @@ export default function FirstRunDialog({ isOpen }: FirstRunDialogProps) {
         <button
           onClick={handleSave}
           disabled={!typoraPath || !libraryPath || saving}
-          className="w-full rounded-lg bg-blue-600 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full rounded-lg text-lg font-semibold text-white transition-colors disabled:cursor-not-allowed"
+          style={{
+            paddingTop: "10px",
+            paddingBottom: "10px",
+            color: "#fff",
+            backgroundColor: !typoraPath || !libraryPath ? "#1e40af" : "#3b82f6",
+          }}
         >
           {saving ? "Saving..." : "Get Started"}
         </button>

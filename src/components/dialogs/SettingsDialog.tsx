@@ -75,24 +75,32 @@ export default function SettingsDialog() {
 
   return (
     <Modal onClose={closeDialog}>
-      <div className="flex w-[540px] flex-col gap-6 p-8">
+      <div
+        className="flex w-[540px] flex-col"
+        style={{ gap: "24px", padding: "32px" }}
+      >
         <h2 className="text-lg font-semibold text-white">Settings</h2>
 
         {/* Typora Path */}
         <div>
-          <label className="mb-2 block text-sm text-gray-300">
+          <label
+            className="block text-sm text-gray-300"
+            style={{ marginBottom: "8px" }}
+          >
             Typora Executable
           </label>
-          <div className="flex gap-2">
+          <div className="flex" style={{ gap: "8px" }}>
             <input
               type="text"
               value={typoraPath}
               onChange={(e) => setTyporaPath(e.target.value)}
-              className="flex-1 rounded-lg border border-gray-600 bg-gray-800 px-4 py-2 text-sm text-gray-100 outline-none focus:border-blue-500"
+              className="flex-1 rounded-lg border border-gray-600 bg-gray-800 text-sm text-gray-100 outline-none focus:border-blue-500"
+              style={{ padding: "8px 16px" }}
             />
             <button
               onClick={handleSelectTypora}
-              className="rounded-lg bg-gray-700 px-4 py-2 text-sm text-gray-200 hover:bg-gray-600"
+              className="rounded-lg bg-gray-700 text-sm text-gray-200 hover:bg-gray-600"
+              style={{ padding: "8px 16px" }}
             >
               Browse
             </button>
@@ -101,19 +109,24 @@ export default function SettingsDialog() {
 
         {/* Library Path */}
         <div>
-          <label className="mb-2 block text-sm text-gray-300">
+          <label
+            className="block text-sm text-gray-300"
+            style={{ marginBottom: "8px" }}
+          >
             Document Library
           </label>
-          <div className="flex gap-2">
+          <div className="flex" style={{ gap: "8px" }}>
             <input
               type="text"
               value={libraryPath}
               onChange={(e) => setLibraryPath(e.target.value)}
-              className="flex-1 rounded-lg border border-gray-600 bg-gray-800 px-4 py-2 text-sm text-gray-100 outline-none focus:border-blue-500"
+              className="flex-1 rounded-lg border border-gray-600 bg-gray-800 text-sm text-gray-100 outline-none focus:border-blue-500"
+              style={{ padding: "8px 16px" }}
             />
             <button
               onClick={handleSelectLibrary}
-              className="rounded-lg bg-gray-700 px-4 py-2 text-sm text-gray-200 hover:bg-gray-600"
+              className="rounded-lg bg-gray-700 text-sm text-gray-200 hover:bg-gray-600"
+              style={{ padding: "8px 16px" }}
             >
               Browse
             </button>
@@ -122,29 +135,35 @@ export default function SettingsDialog() {
 
         {/* Config Directory (read-only) */}
         <div>
-          <label className="mb-2 block text-sm text-gray-400">
+          <label
+            className="block text-sm text-gray-400"
+            style={{ marginBottom: "8px" }}
+          >
             Config Directory (set via <code className="text-xs text-blue-400">DM_CONFIG_DIR</code> env var)
           </label>
           <input
             type="text"
             value={configDir || "Loading..."}
             readOnly
-            className="w-full rounded-lg border border-gray-700 bg-gray-800/50 px-4 py-2 text-sm text-gray-500 outline-none"
+            className="w-full rounded-lg border border-gray-700 bg-gray-800/50 text-sm text-gray-500 outline-none"
+            style={{ padding: "8px 16px" }}
           />
         </div>
 
         {/* Actions */}
-        <div className="flex justify-end gap-3">
+        <div className="flex justify-end" style={{ gap: "12px" }}>
           <button
             onClick={closeDialog}
-            className="rounded-lg bg-gray-700 px-5 py-2 text-sm text-gray-300 hover:bg-gray-600"
+            className="rounded-lg bg-gray-700 text-sm text-gray-300 hover:bg-gray-600"
+            style={{ padding: "8px 20px" }}
           >
             Cancel
           </button>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="rounded-lg bg-blue-600 px-5 py-2 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
+            className="rounded-lg bg-blue-600 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
+            style={{ padding: "8px 20px" }}
           >
             {saving ? "Saving..." : "Save"}
           </button>

@@ -10,13 +10,17 @@ export default function Sidebar() {
   return (
     <div className="flex w-[260px] shrink-0 flex-col border-r border-gray-800 bg-gray-900/50">
       {/* Sidebar header */}
-      <div className="flex items-center justify-between border-b border-gray-800 px-3 py-2">
+      <div
+        className="flex items-center justify-between border-b border-gray-800"
+        style={{ padding: "8px 12px" }}
+      >
         <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
           Explorer
         </h2>
         <button
           onClick={toggleSidebar}
-          className="rounded p-0.5 text-gray-500 transition-colors hover:bg-gray-700 hover:text-gray-300"
+          className="rounded text-gray-500 transition-colors hover:bg-gray-700 hover:text-gray-300"
+          style={{ padding: "4px" }}
           title="Close sidebar"
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -28,8 +32,8 @@ export default function Sidebar() {
       {/* Scrollable content */}
       <div className="flex-1 overflow-y-auto">
         {/* File Tree */}
-        <div className="mb-2">
-          <div className="px-3 py-1.5">
+        <div style={{ marginBottom: "8px" }}>
+          <div style={{ padding: "6px 12px" }}>
             <h3 className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">
               Folders
             </h3>
@@ -44,11 +48,14 @@ export default function Sidebar() {
         </div>
 
         {/* Separator */}
-        <div className="mx-3 my-1 border-t border-gray-700" />
+        <div
+          className="border-t border-gray-700"
+          style={{ margin: "4px 12px" }}
+        />
 
         {/* Tags */}
         <div>
-          <div className="px-3 py-1.5">
+          <div style={{ padding: "6px 12px" }}>
             <h3 className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">
               Tags
             </h3>

@@ -20,24 +20,29 @@ export default function DocumentRow({
 }: DocumentRowProps) {
   return (
     <div
-      className={`mb-3 cursor-pointer rounded-lg border bg-gray-900/30 px-4 py-3 transition-colors hover:bg-gray-800/40 ${
+      className={`cursor-pointer rounded-lg border bg-gray-900/30 transition-colors hover:bg-gray-800/40 ${
         isSelected
           ? "border-blue-500/50 bg-blue-900/20 hover:bg-blue-900/30"
           : "border-gray-800/50"
       }`}
+      style={{ marginBottom: "12px", padding: "12px 16px" }}
       onClick={onClick}
       onDoubleClick={onDoubleClick}
       onContextMenu={onContextMenu}
     >
-      <div className="flex items-start gap-2.5">
+      <div className="flex items-start" style={{ gap: "10px" }}>
         {/* Index number — fixed width for alignment */}
-        <span className="mt-0.5 w-5 shrink-0 text-right text-[11px] tabular-nums text-gray-600">
+        <span
+          className="w-5 shrink-0 text-right text-[11px] tabular-nums text-gray-600"
+          style={{ marginTop: "2px" }}
+        >
           {index + 1}
         </span>
 
         {/* File icon */}
         <svg
-          className="mt-0.5 h-4 w-4 shrink-0 text-blue-400"
+          className="h-4 w-4 shrink-0 text-blue-400"
+          style={{ marginTop: "2px" }}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -61,7 +66,7 @@ export default function DocumentRow({
 
           {/* Tags */}
           {doc.tags.length > 0 && (
-            <div className="mt-1.5 flex flex-wrap gap-1">
+            <div className="flex flex-wrap" style={{ marginTop: "6px", gap: "4px" }}>
               {doc.tags.slice(0, 4).map((tag) => (
                 <TagBadge key={tag} tag={tag} small />
               ))}

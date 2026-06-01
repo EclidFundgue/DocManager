@@ -8,7 +8,7 @@ import ToastContainer from "./components/common/ToastContainer";
 function LoadingScreen() {
   return (
     <div className="flex h-screen w-screen items-center justify-center bg-gray-950">
-      <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center" style={{ gap: "16px" }}>
         <div className="h-10 w-10 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
         <p className="text-sm text-gray-400">Loading Document Manager...</p>
       </div>

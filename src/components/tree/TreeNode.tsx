@@ -46,10 +46,16 @@ export default function TreeNode({ node, depth, onSelect }: TreeNodeProps) {
   return (
     <div>
       <div
-        className={`flex cursor-pointer items-center gap-1.5 py-1.5 pr-2 text-[13px] transition-colors hover:bg-gray-800/60 ${
+        className={`flex cursor-pointer items-center text-[13px] transition-colors hover:bg-gray-800/60 ${
           isSelected ? "bg-blue-900/30 text-blue-300" : "text-gray-300"
         }`}
-        style={{ paddingLeft: `${paddingLeft}px` }}
+        style={{
+          paddingLeft: `${paddingLeft}px`,
+          paddingTop: "6px",
+          paddingBottom: "6px",
+          paddingRight: "8px",
+          gap: "6px",
+        }}
         onClick={handleClick}
         onDoubleClick={handleDoubleClick}
         onContextMenu={handleContextMenu}

@@ -49,11 +49,18 @@ export default function NewDocumentDialog() {
 
   return (
     <Modal onClose={closeDialog}>
-      <div className="flex w-[420px] flex-col gap-4 p-5" onKeyDown={handleKeyDown}>
+      <div
+        className="flex w-[420px] flex-col"
+        style={{ gap: "16px", padding: "20px" }}
+        onKeyDown={handleKeyDown}
+      >
         <h2 className="text-lg font-semibold text-white">New Document</h2>
 
         <div>
-          <label className="mb-1 block text-xs text-gray-500">
+          <label
+            className="block text-xs text-gray-500"
+            style={{ marginBottom: "4px" }}
+          >
             Parent directory: {parentDir}
           </label>
           <input
@@ -62,7 +69,8 @@ export default function NewDocumentDialog() {
             onChange={(e) => setName(e.target.value)}
             placeholder="document-name.md"
             autoFocus
-            className="w-full rounded-lg border border-gray-600 bg-gray-800 px-3 py-2 text-sm text-gray-100 placeholder-gray-500 outline-none focus:border-blue-500"
+            className="w-full rounded-lg border border-gray-600 bg-gray-800 text-sm text-gray-100 placeholder-gray-500 outline-none focus:border-blue-500"
+            style={{ padding: "8px 12px" }}
           />
         </div>
 
@@ -71,17 +79,19 @@ export default function NewDocumentDialog() {
           The <code>.md</code> extension will be added automatically if omitted.
         </p>
 
-        <div className="flex justify-end gap-3">
+        <div className="flex justify-end" style={{ gap: "12px" }}>
           <button
             onClick={closeDialog}
-            className="rounded-lg bg-gray-700 px-4 py-1.5 text-sm text-gray-300 hover:bg-gray-600"
+            className="rounded-lg bg-gray-700 text-sm text-gray-300 hover:bg-gray-600"
+            style={{ padding: "6px 16px" }}
           >
             Cancel
           </button>
           <button
             onClick={handleCreate}
             disabled={creating || !name.trim()}
-            className="rounded-lg bg-blue-600 px-4 py-1.5 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
+            className="rounded-lg bg-blue-600 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
+            style={{ padding: "6px 16px" }}
           >
             {creating ? "Creating..." : "Create"}
           </button>

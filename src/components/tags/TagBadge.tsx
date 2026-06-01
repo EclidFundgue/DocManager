@@ -19,8 +19,9 @@ export default function TagBadge({
           ? "border-blue-500 bg-blue-500/20 text-blue-300"
           : "border-gray-700 bg-gray-800/80 text-gray-400 hover:border-gray-600 hover:text-gray-300"
       } ${onClick ? "cursor-pointer" : ""} ${
-        small ? "px-1.5 py-0 text-[10px]" : "px-2 py-0.5 text-[11px]"
+        small ? "text-[10px]" : "text-[11px]"
       }`}
+      style={small ? { padding: "0 6px" } : { padding: "2px 8px" }}
     >
       {tag}
     </span>

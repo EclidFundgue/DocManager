@@ -6,25 +6,29 @@ export default function TagList() {
 
   if (tags.length === 0) {
     return (
-      <p className="px-3 py-2 text-[11px] text-gray-600 italic">
+      <p
+        className="text-[11px] text-gray-600 italic"
+        style={{ padding: "8px 12px" }}
+      >
         No tags found
       </p>
     );
   }
 
   return (
-    <div className="flex flex-col gap-1 px-2 pb-3">
+    <div className="flex flex-col" style={{ gap: "4px", padding: "0 8px 12px 8px" }}>
       {tags.map(({ tag, count }) => {
         const isActive = filterTags.includes(tag);
         return (
           <button
             key={tag}
             onClick={() => toggleTagFilter(tag)}
-            className={`flex items-center justify-between rounded-md px-2 py-1 text-[12px] transition-colors hover:bg-gray-800/60 ${
+            className={`flex items-center justify-between rounded-md text-[12px] transition-colors hover:bg-gray-800/60 ${
               isActive ? "text-blue-300" : "text-gray-400"
             }`}
+            style={{ padding: "4px 8px" }}
           >
-            <span className="flex items-center gap-1.5 truncate">
+            <span className="flex items-center truncate" style={{ gap: "6px" }}>
               {/* Checkbox */}
               {isActive ? (
                 <svg className="h-3.5 w-3.5 shrink-0 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -38,7 +42,7 @@ export default function TagList() {
               )}
               <span className="truncate">{tag}</span>
             </span>
-            <span className="ml-2 shrink-0 text-[10px] tabular-nums text-gray-600">
+            <span className="shrink-0 text-[10px] tabular-nums text-gray-600" style={{ marginLeft: "8px" }}>
               {count}
             </span>
           </button>

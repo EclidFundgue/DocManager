@@ -74,10 +74,14 @@ export default function DocumentTable({ documents }: DocumentTableProps) {
   return (
     <div className="h-full overflow-auto outline-none" onKeyDown={handleKeyDown} tabIndex={0}>
       {/* Sort bar */}
-      <div className="sticky top-0 z-10 flex items-center border-b border-gray-800 bg-gray-950/95 px-5 py-2.5 text-xs text-gray-400 backdrop-blur-sm">
+      <div
+        className="sticky top-0 z-10 flex items-center border-b border-gray-800 bg-gray-950/95 text-xs text-gray-400 backdrop-blur-sm"
+        style={{ padding: "10px 20px" }}
+      >
         <button
           onClick={() => handleSort("name")}
-          className="flex items-center gap-1 transition-colors hover:text-gray-200"
+          className="flex items-center transition-colors hover:text-gray-200"
+          style={{ gap: "4px" }}
         >
           Name
           {sortConfig.column === "name" && (
@@ -93,12 +97,12 @@ export default function DocumentTable({ documents }: DocumentTableProps) {
 
       {/* 2-column card grid — fills top-to-bottom, then left-to-right */}
       <div
-        className="px-4 py-3"
         style={{
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
           gridAutoFlow: "column",
           gap: "16px",
+          padding: "12px 16px",
         }}
       >
         {documents.map((doc, index) => (
