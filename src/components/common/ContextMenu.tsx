@@ -13,7 +13,6 @@ interface MenuItem {
 
 export default function ContextMenu() {
   const { contextMenu, closeContextMenu, openDialog, addToast } = useUIStore();
-  const { removeDocument } = useDocumentStore();
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -138,17 +137,8 @@ export default function ContextMenu() {
       label: "Delete (Recycle Bin)",
       shortcut: "Delete",
       danger: true,
-      action: async () => {
-        try {
-          await invokeCmd("delete_document", { path });
-          removeDocument(path);
-          const { useConfigStore } = await import("../../stores/configStore");
-          const libPath = useConfigStore.getState().config.library_path!;
-          useDocumentStore.getState().fetchTree(libPath);
-          addToast({ type: "success", message: "Moved to recycle bin" });
-        } catch (e) {
-          addToast({ type: "error", message: `Delete failed: ${e}` });
-        }
+      action: () => {
+        openDialog("confirmDelete", { path, isDir: false });
       },
     },
   ];
@@ -195,18 +185,8 @@ export default function ContextMenu() {
       label: "Delete (Recycle Bin)",
       shortcut: "Delete",
       danger: true,
-      action: async () => {
-        try {
-          await invokeCmd("delete_document", { path });
-          addToast({ type: "success", message: "Moved to recycle bin" });
-          const { useDocumentStore } = await import("../../stores/documentStore");
-          const { useConfigStore } = await import("../../stores/configStore");
-          const libPath = useConfigStore.getState().config.library_path!;
-          useDocumentStore.getState().fetchTree(libPath);
-          useDocumentStore.getState().fetchDocuments(libPath);
-        } catch (e) {
-          addToast({ type: "error", message: `Delete failed: ${e}` });
-        }
+      action: () => {
+        openDialog("confirmDelete", { path, isDir: true });
       },
     },
   ];

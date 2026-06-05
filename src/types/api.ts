@@ -5,6 +5,7 @@ export type DialogType =
   | "rename"
   | "move"
   | "editTags"
+  | "confirmDelete"
   | null;
 
 export interface ToastMessage {
