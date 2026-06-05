@@ -142,6 +142,9 @@ export default function ContextMenu() {
         try {
           await invokeCmd("delete_document", { path });
           removeDocument(path);
+          const { useConfigStore } = await import("../../stores/configStore");
+          const libPath = useConfigStore.getState().config.library_path!;
+          useDocumentStore.getState().fetchTree(libPath);
           addToast({ type: "success", message: "Moved to recycle bin" });
         } catch (e) {
           addToast({ type: "error", message: `Delete failed: ${e}` });
