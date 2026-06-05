@@ -205,12 +205,11 @@ pub fn create_document(parent_dir: &Path, name: &str) -> Result<PathBuf, AppErro
         )));
     }
 
-    let today = chrono::Local::now().format("%Y-%m-%d").to_string();
     let title = name.trim_end_matches(".md").to_string();
 
     let template = format!(
-        "---\ntitle: {}\ntags: []\ncreated: {}\n---\n\n# {}\n\n",
-        title, today, title
+        "---\ntags:\n---\n\n# {}\n\n",
+        title
     );
 
     std::fs::write(&file_path, template)?;

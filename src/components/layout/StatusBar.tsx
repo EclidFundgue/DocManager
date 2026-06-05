@@ -1,5 +1,6 @@
 import { useConfigStore } from "../../stores/configStore";
 import { useUIStore } from "../../stores/uiStore";
+import { APP_VERSION } from "../../lib/constants";
 
 interface StatusBarProps {
   totalDocs: number;
@@ -47,7 +48,7 @@ export default function StatusBar({ totalDocs, filteredDocs }: StatusBarProps) {
         >
           Settings
         </button>
-        <span className="text-gray-500">v0.1.0</span>
+        <span className="text-gray-500">v{APP_VERSION}</span>
       </div>
     </div>
   );

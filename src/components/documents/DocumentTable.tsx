@@ -59,16 +59,9 @@ export default function DocumentTable({ documents }: DocumentTableProps) {
     }
   }
 
-  async function handleDelete(path: string) {
-    const { invokeCmd } = await import("../../lib/invoke");
-    const { useUIStore: ui } = await import("../../stores/uiStore");
-    try {
-      await invokeCmd("delete_document", { path });
-      useDocumentStore.getState().removeDocument(path);
-      ui.getState().addToast({ type: "success", message: "Moved to recycle bin" });
-    } catch (e) {
-      ui.getState().addToast({ type: "error", message: `Delete failed: ${e}` });
-    }
+  function handleDelete(path: string) {
+    const { useUIStore: ui } = useUIStore;
+    ui.getState().openDialog("confirmDelete", { path, isDir: false });
   }
 
   return (

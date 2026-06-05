@@ -44,12 +44,10 @@ Add a YAML frontmatter block at the very beginning of your `.md` file:
 
 ```markdown
 ---
-title: Meeting Notes — Project Alpha
 tags:
   - project-alpha
   - meeting
   - weekly
-created: 2026-05-31
 ---
 
 # Meeting Notes — Project Alpha
@@ -70,19 +68,17 @@ Content goes here...
 
 ### Tagging a New Document
 
-When you create a new document in Document Manager (`Ctrl+N`), the following template is automatically generated:
+When you create a new document in Document Manager (`Ctrl+N`), a minimal frontmatter template is automatically generated:
 
 ```markdown
 ---
-title: My Document
-tags: []
-created: 2026-05-31
+tags:
 ---
 
 # My Document
 ```
 
-Edit the `tags` field to add your tags, then save. Typora will display the frontmatter in source code mode.
+Edit the `tags` field to add your tags using YAML list format, then save. Typora will display the frontmatter in source code mode.
 
 ### Filtering by Tags
 
@@ -177,6 +173,23 @@ DocumentManager/
 │   └── hooks/          # Custom React hooks
 └── package.json
 ```
+
+### Version Management
+
+Version is managed with `package.json` as the single source of truth. A sync script propagates it to all config files:
+
+```bash
+# Sync the version from package.json to tauri.conf.json and Cargo.toml
+npm run sync-version
+
+# When releasing a new version:
+npm version patch && npm run sync-version    # 0.2.1 → 0.2.2
+npm version minor && npm run sync-version    # 0.2.1 → 0.3.0
+```
+
+The script updates:
+- `src-tauri/tauri.conf.json` → `version`
+- `src-tauri/Cargo.toml` → `version`
 
 ## License
 

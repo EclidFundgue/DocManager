@@ -80,17 +80,10 @@ export function useGlobalKeyboard() {
         return;
       }
 
-      // Delete: Move to recycle bin
+      // Delete: Show confirmation dialog
       if (e.key === "Delete" && selectedPath) {
         e.preventDefault();
-        invokeCmd("delete_document", { path: selectedPath })
-          .then(() => {
-            useDocumentStore.getState().removeDocument(selectedPath);
-            addToast({ type: "success", message: "Moved to recycle bin" });
-          })
-          .catch((e) =>
-            addToast({ type: "error", message: `Delete failed: ${e}` })
-          );
+        openDialog("confirmDelete", { path: selectedPath, isDir: false });
         return;
       }
     }

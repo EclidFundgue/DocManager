@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { useUIStore } from "../../stores/uiStore";
 import { useDocumentStore } from "../../stores/documentStore";
 import { invokeCmd } from "../../lib/invoke";
+import type { DialogType, ToastMessage } from "../../types/api";
 
 interface MenuItem {
   label: string;
@@ -11,9 +12,99 @@ interface MenuItem {
   separator?: boolean;
 }
 
+/** Refresh the document tree after a mutation (e.g. creating a folder) */
+async function refreshTree() {
+  const { useDocumentStore } = await import("../../stores/documentStore");
+  const { useConfigStore } = await import("../../stores/configStore");
+  const libPath = useConfigStore.getState().config.library_path!;
+  useDocumentStore.getState().fetchTree(libPath);
+}
+
+type ToastFn = (t: Omit<ToastMessage, "id">) => void;
+type OpenDialogFn = (dialog: DialogType, props?: Record<string, unknown>) => void;
+
+/**
+ * Build the async action for creating a new folder.
+ * `parentDir` is the folder itself when invoked on a directory,
+ * or the parent directory when invoked on a file.
+ */
+function buildNewFolderAction(parentDir: string, addToast: ToastFn): () => Promise<void> {
+  return async () => {
+    try {
+      await invokeCmd("create_folder", { parentDir, name: "New Folder" });
+      addToast({ type: "success", message: "Folder created" });
+      await refreshTree();
+    } catch (e) {
+      addToast({ type: "error", message: `Failed to create folder: ${e}` });
+    }
+  };
+}
+
+/** Context injected into shared item builders */
+interface ItemContext {
+  path: string;
+  isDir: boolean;
+  openDialog: OpenDialogFn;
+  addToast: ToastFn;
+  parentDir: string;
+}
+
+type ItemBuilder = (ctx: ItemContext) => MenuItem;
+
+/** Shared menu item definitions — pure builders, context is injected */
+const sharedItemBuilders: ItemBuilder[] = [
+  (ctx) => ({
+    label: ctx.isDir ? "Rename Folder" : "Rename File",
+    shortcut: "F2",
+    action: () => ctx.openDialog("rename", { path: ctx.path }),
+  }),
+  (ctx) => ({
+    label: "New File",
+    shortcut: "Ctrl+N",
+    action: () => ctx.openDialog("newDocument", { parentDir: ctx.parentDir }),
+  }),
+  (ctx) => ({
+    label: "New Folder",
+    shortcut: ctx.isDir ? undefined : "Ctrl+Shift+N",
+    action: buildNewFolderAction(ctx.parentDir, ctx.addToast),
+  }),
+  () => ({
+    label: "",
+    action: () => {},
+    separator: true,
+  }),
+  (ctx) => ({
+    label: "Copy Path",
+    shortcut: "Ctrl+Shift+C",
+    action: async () => {
+      try {
+        await invokeCmd("copy_path_to_clipboard", { path: ctx.path });
+        ctx.addToast({ type: "success", message: "Path copied to clipboard" });
+      } catch (e) {
+        ctx.addToast({ type: "error", message: `Failed to copy: ${e}` });
+      }
+    },
+  }),
+  () => ({
+    label: "",
+    action: () => {},
+    separator: true,
+  }),
+  (ctx) => ({
+    label: "Delete (Recycle Bin)",
+    shortcut: "Delete",
+    danger: true,
+    action: () => ctx.openDialog("confirmDelete", { path: ctx.path, isDir: ctx.isDir }),
+  }),
+];
+
+/** Resolve shared items by injecting context into the builders */
+function resolveSharedItems(ctx: ItemContext): MenuItem[] {
+  return sharedItemBuilders.map((build) => build(ctx));
+}
+
 export default function ContextMenu() {
   const { contextMenu, closeContextMenu, openDialog, addToast } = useUIStore();
-  const { removeDocument } = useDocumentStore();
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -44,9 +135,18 @@ export default function ContextMenu() {
   const adjustedX = Math.min(x, window.innerWidth - menuWidth - 8);
   const adjustedY = Math.min(y, window.innerHeight - 400);
 
-  const fileItems: MenuItem[] = [
+  const parentDir = isDir ? path : path.replace(/\\[^\\]+$/, "");
+  const sharedItems = resolveSharedItems({
+    path,
+    isDir,
+    openDialog,
+    addToast,
+    parentDir,
+  });
+
+  const fileOnlyItems: MenuItem[] = [
     {
-      label: "Open in Typora",
+      label: "Open",
       shortcut: "Enter",
       action: async () => {
         try {
@@ -57,7 +157,7 @@ export default function ContextMenu() {
       },
     },
     {
-      label: "Open Containing Folder",
+      label: "Open Folder",
       action: async () => {
         try {
           await invokeCmd("reveal_in_explorer", { path });
@@ -67,148 +167,23 @@ export default function ContextMenu() {
       },
     },
     {
-      label: "Copy Path",
-      shortcut: "Ctrl+Shift+C",
-      action: async () => {
-        try {
-          await invokeCmd("copy_path_to_clipboard", { path });
-          addToast({ type: "success", message: "Path copied to clipboard" });
-        } catch (e) {
-          addToast({ type: "error", message: `Failed to copy: ${e}` });
-        }
-      },
-    },
-    {
-      label: "",
-      action: () => {},
-      separator: true,
-    },
-    {
       label: "Edit Tags",
       action: () => {
         const doc = useDocumentStore.getState().documents.find(
           (d) => d.path === path,
         );
-        openDialog("editTags", {
-          path,
-          tags: doc?.tags || [],
-        });
-      },
-    },
-    {
-      label: "Rename",
-      shortcut: "F2",
-      action: () => {
-        openDialog("rename", { path });
-      },
-    },
-    {
-      label: "New Document",
-      shortcut: "Ctrl+N",
-      action: () => {
-        openDialog("newDocument");
-      },
-    },
-    {
-      label: "New Folder",
-      shortcut: "Ctrl+Shift+N",
-      action: async () => {
-        try {
-          const parentDir = path.replace(/\\[^\\]+$/, "");
-          await invokeCmd("create_folder", {
-            parentDir,
-            name: "New Folder",
-          });
-          addToast({ type: "success", message: "Folder created" });
-          const { useDocumentStore } = await import("../../stores/documentStore");
-          const { useConfigStore } = await import("../../stores/configStore");
-          const libPath = useConfigStore.getState().config.library_path!;
-          useDocumentStore.getState().fetchTree(libPath);
-        } catch (e) {
-          addToast({ type: "error", message: `Failed to create folder: ${e}` });
-        }
-      },
-    },
-    {
-      label: "",
-      action: () => {},
-      separator: true,
-    },
-    {
-      label: "Delete (Recycle Bin)",
-      shortcut: "Delete",
-      danger: true,
-      action: async () => {
-        try {
-          await invokeCmd("delete_document", { path });
-          removeDocument(path);
-          addToast({ type: "success", message: "Moved to recycle bin" });
-        } catch (e) {
-          addToast({ type: "error", message: `Delete failed: ${e}` });
-        }
+        openDialog("editTags", { path, tags: doc?.tags || [] });
       },
     },
   ];
 
-  const folderItems: MenuItem[] = [
-    {
-      label: "Rename Folder",
-      shortcut: "F2",
-      action: () => {
-        openDialog("rename", { path });
-      },
-    },
-    {
-      label: "New Folder",
-      action: async () => {
-        try {
-          await invokeCmd("create_folder", {
-            parentDir: path,
-            name: "New Folder",
-          });
-          addToast({ type: "success", message: "Folder created" });
-          const { useDocumentStore } = await import("../../stores/documentStore");
-          const { useConfigStore } = await import("../../stores/configStore");
-          const libPath = useConfigStore.getState().config.library_path!;
-          useDocumentStore.getState().fetchTree(libPath);
-        } catch (e) {
-          addToast({ type: "error", message: `Failed to create folder: ${e}` });
-        }
-      },
-    },
-    {
-      label: "New Document",
-      shortcut: "Ctrl+N",
-      action: () => {
-        openDialog("newDocument");
-      },
-    },
-    {
-      label: "",
-      action: () => {},
-      separator: true,
-    },
-    {
-      label: "Delete (Recycle Bin)",
-      shortcut: "Delete",
-      danger: true,
-      action: async () => {
-        try {
-          await invokeCmd("delete_document", { path });
-          addToast({ type: "success", message: "Moved to recycle bin" });
-          const { useDocumentStore } = await import("../../stores/documentStore");
-          const { useConfigStore } = await import("../../stores/configStore");
-          const libPath = useConfigStore.getState().config.library_path!;
-          useDocumentStore.getState().fetchTree(libPath);
-          useDocumentStore.getState().fetchDocuments(libPath);
-        } catch (e) {
-          addToast({ type: "error", message: `Delete failed: ${e}` });
-        }
-      },
-    },
-  ];
-
-  const items = isDir ? folderItems : fileItems;
+  const items = isDir
+    ? sharedItems
+    : [
+        ...fileOnlyItems,
+        { label: "", action: () => {}, separator: true } as MenuItem,
+        ...sharedItems,
+      ];
 
   return (
     <div

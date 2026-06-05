@@ -8,13 +8,17 @@ import Modal from "../common/Modal";
 export default function NewDocumentDialog() {
   const { config } = useConfigStore();
   const { fetchDocuments, fetchTree, currentDir } = useDocumentStore();
-  const { closeDialog, addToast } = useUIStore();
+  const { closeDialog, addToast, dialogData } = useUIStore();
 
   const [name, setName] = useState("");
   const [creating, setCreating] = useState(false);
 
-  // Determine parent directory
-  const parentDir = currentDir || config.library_path || "";
+  // Determine parent directory: prefer context menu path, fall back to currentDir
+  const parentDir =
+    (dialogData as { parentDir?: string } | null)?.parentDir ||
+    currentDir ||
+    config.library_path ||
+    "";
 
   async function handleCreate() {
     if (!name.trim()) {

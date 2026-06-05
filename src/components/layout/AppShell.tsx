@@ -12,6 +12,7 @@ import SettingsDialog from "../dialogs/SettingsDialog";
 import NewDocumentDialog from "../dialogs/NewDocumentDialog";
 import RenameDialog from "../dialogs/RenameDialog";
 import EditTagsDialog from "../dialogs/EditTagsDialog";
+import ConfirmDeleteDialog from "../dialogs/ConfirmDeleteDialog";
 import SearchBar from "../common/SearchBar";
 import EmptyState from "../common/EmptyState";
 
@@ -145,6 +146,7 @@ export default function AppShell() {
       {activeDialog === "newDocument" && <NewDocumentDialog />}
       {activeDialog === "rename" && <RenameDialog />}
       {activeDialog === "editTags" && <EditTagsDialog />}
+      {activeDialog === "confirmDelete" && <ConfirmDeleteDialog />}
     </div>
   );
 }
