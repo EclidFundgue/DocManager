@@ -49,7 +49,8 @@ pub fn set_tags_in_file(path: &Path, new_tags: &[String]) -> Result<(), AppError
         );
     }
 
-    let modified_yaml = serde_yaml::to_string(&value)?;
+    let modified_yaml = serde_yaml::to_string(&value)?
+        .replace("tags: []\n", "tags:\n");
     // modified_yaml ends with \n, which serves as the newline before closing ---
     let new_content = format!("---\n{}---{}", modified_yaml, body);
     std::fs::write(path, new_content)?;
