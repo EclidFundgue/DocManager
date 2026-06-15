@@ -60,8 +60,7 @@ export default function DocumentTable({ documents }: DocumentTableProps) {
   }
 
   function handleDelete(path: string) {
-    const { useUIStore: ui } = useUIStore;
-    ui.getState().openDialog("confirmDelete", { path, isDir: false });
+    useUIStore.getState().openDialog("confirmDelete", { path, isDir: false });
   }
 
   return (
