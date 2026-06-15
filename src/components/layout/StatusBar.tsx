@@ -1,13 +1,21 @@
 import { useConfigStore } from "../../stores/configStore";
 import { useUIStore } from "../../stores/uiStore";
 import { APP_VERSION } from "../../lib/constants";
+import type { ViewMode } from "../../types/api";
 
 interface StatusBarProps {
-  totalDocs: number;
-  filteredDocs: number;
+  viewMode?: ViewMode;
+  totalDocs?: number;
+  filteredDocs?: number;
+  projectsCount?: number;
 }
 
-export default function StatusBar({ totalDocs, filteredDocs }: StatusBarProps) {
+export default function StatusBar({
+  viewMode = "documents",
+  totalDocs = 0,
+  filteredDocs = 0,
+  projectsCount = 0,
+}: StatusBarProps) {
   const { config } = useConfigStore();
   const { openDialog } = useUIStore();
 
@@ -19,24 +27,39 @@ export default function StatusBar({ totalDocs, filteredDocs }: StatusBarProps) {
       style={{ padding: "8px 20px" }}
     >
       <div className="flex items-center" style={{ gap: "16px" }}>
-        <span>
-          {isFiltered ? (
-            <>
-              <span className="text-gray-200">{filteredDocs}</span>
-              {" / "}
-              <span>{totalDocs}</span>
-              {" documents"}
-            </>
-          ) : (
-            <>{totalDocs} documents</>
-          )}
-        </span>
-        {config.library_path && (
-          <span className="text-gray-500" title={config.library_path}>
-            {config.library_path.length > 50
-              ? config.library_path.substring(0, 50) + "..."
-              : config.library_path}
-          </span>
+        {viewMode === "projects" ? (
+          <>
+            <span>{projectsCount} projects</span>
+            {config.project_path && (
+              <span className="text-gray-500" title={config.project_path}>
+                {config.project_path.length > 50
+                  ? config.project_path.substring(0, 50) + "..."
+                  : config.project_path}
+              </span>
+            )}
+          </>
+        ) : (
+          <>
+            <span>
+              {isFiltered ? (
+                <>
+                  <span className="text-gray-200">{filteredDocs}</span>
+                  {" / "}
+                  <span>{totalDocs}</span>
+                  {" documents"}
+                </>
+              ) : (
+                <>{totalDocs} documents</>
+              )}
+            </span>
+            {config.library_path && (
+              <span className="text-gray-500" title={config.library_path}>
+                {config.library_path.length > 50
+                  ? config.library_path.substring(0, 50) + "..."
+                  : config.library_path}
+              </span>
+            )}
+          </>
         )}
       </div>
 

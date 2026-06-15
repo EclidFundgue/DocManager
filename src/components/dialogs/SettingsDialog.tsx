@@ -10,6 +10,7 @@ export default function SettingsDialog() {
 
   const [typoraPath, setTyporaPath] = useState(config.typora_path || "");
   const [libraryPath, setLibraryPath] = useState(config.library_path || "");
+  const [projectPath, setProjectPath] = useState(config.project_path || "");
   const [configDir] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -55,6 +56,22 @@ export default function SettingsDialog() {
     }
   }
 
+  async function handleSelectProject() {
+    try {
+      const { open } = await import("@tauri-apps/plugin-dialog");
+      const selected = await open({
+        title: "Select Project Directory",
+        directory: true,
+        multiple: false,
+      });
+      if (selected) {
+        setProjectPath(selected as string);
+      }
+    } catch (e) {
+      addToast({ type: "error", message: `Failed to open dialog: ${e}` });
+    }
+  }
+
   async function handleSave() {
     setSaving(true);
     try {
@@ -62,6 +79,7 @@ export default function SettingsDialog() {
         ...config,
         typora_path: typoraPath,
         library_path: libraryPath,
+        project_path: projectPath || null,
       };
       await saveConfig(updated);
       addToast({ type: "success", message: "Settings saved" });
@@ -125,6 +143,32 @@ export default function SettingsDialog() {
             />
             <button
               onClick={handleSelectLibrary}
+              className="rounded-lg bg-gray-600 text-sm text-gray-100 hover:bg-gray-500"
+              style={{ padding: "8px 16px" }}
+            >
+              Browse
+            </button>
+          </div>
+        </div>
+
+        {/* Project Directory */}
+        <div>
+          <label
+            className="block text-sm text-gray-200"
+            style={{ marginBottom: "8px" }}
+          >
+            Project Directory (optional)
+          </label>
+          <div className="flex" style={{ gap: "8px" }}>
+            <input
+              type="text"
+              value={projectPath}
+              onChange={(e) => setProjectPath(e.target.value)}
+              className="flex-1 rounded-lg border border-gray-500 bg-gray-700 text-sm text-gray-100 outline-none focus:border-blue-500"
+              style={{ padding: "8px 16px" }}
+            />
+            <button
+              onClick={handleSelectProject}
               className="rounded-lg bg-gray-600 text-sm text-gray-100 hover:bg-gray-500"
               style={{ padding: "8px 16px" }}
             >

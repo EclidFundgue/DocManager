@@ -1,9 +1,16 @@
-import { useDocumentStore } from "../../stores/documentStore";
 import TagBadge from "./TagBadge";
 
-export default function TagFilterBar() {
-  const { filterTags, removeTagFilter, clearFilters } = useDocumentStore();
+interface TagFilterBarProps {
+  filterTags?: string[];
+  onRemoveTag?: (tag: string) => void;
+  onClearAll?: () => void;
+}
 
+export default function TagFilterBar({
+  filterTags = [],
+  onRemoveTag,
+  onClearAll,
+}: TagFilterBarProps) {
   if (filterTags.length === 0) return null;
 
   return (
@@ -14,11 +21,11 @@ export default function TagFilterBar() {
           key={tag}
           tag={tag}
           active
-          onClick={() => removeTagFilter(tag)}
+          onClick={() => onRemoveTag?.(tag)}
         />
       ))}
       <button
-        onClick={clearFilters}
+        onClick={() => onClearAll?.()}
         className="text-[11px] text-gray-400 transition-colors hover:text-gray-200"
         style={{ marginLeft: "4px" }}
       >
