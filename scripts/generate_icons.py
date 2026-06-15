@@ -1,9 +1,9 @@
-"""Resize mika.jpg into app icons with rounded corners."""
+"""Resize a source image into app icons with rounded corners."""
+import argparse
 from pathlib import Path
 from PIL import Image, ImageDraw
 
 ICONS_DIR = Path(__file__).resolve().parent.parent / "src-tauri" / "icons"
-SOURCE = ICONS_DIR / "mika.jpg"
 
 # Radius ratio — controls how rounded the corners are (0 = square, 0.5 = circle)
 RADIUS_RATIO = 0.2
@@ -42,13 +42,13 @@ def apply_rounded_corners(img: Image.Image, radius_ratio: float = RADIUS_RATIO) 
     return img
 
 
-def main():
-    if not SOURCE.exists():
-        print(f"[ERROR] Source image not found: {SOURCE}")
+def main(source: Path):
+    if not source.exists():
+        print(f"[ERROR] Source image not found: {source}")
         return
 
-    img = Image.open(SOURCE).convert("RGBA")
-    print(f"[INFO] Loaded source: {SOURCE} ({img.size[0]}x{img.size[1]})")
+    img = Image.open(source).convert("RGBA")
+    print(f"[INFO] Loaded source: {source} ({img.size[0]}x{img.size[1]})")
 
     # Generate PNG icons
     for filename, size in PNG_SIZES:
@@ -89,4 +89,13 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(
+        description="Resize a source image into Tauri app icons with rounded corners."
+    )
+    parser.add_argument(
+        "source",
+        type=Path,
+        help="Path to the source image",
+    )
+    args = parser.parse_args()
+    main(args.source)
