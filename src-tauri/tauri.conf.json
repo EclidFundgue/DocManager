@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/nicedoc/tauri/v2.0.0/crates/tauri-utils/schema.json",
   "productName": "Document Manager",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "identifier": "com.documentmanager.desktop",
   "build": {
     "frontendDist": "../dist",
