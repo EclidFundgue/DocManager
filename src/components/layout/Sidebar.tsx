@@ -75,7 +75,7 @@ export default function Sidebar() {
         className="flex items-center justify-between border-b border-gray-700"
         style={{ padding: "8px 12px" }}
       >
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-300">
+        <h2 className="select-none text-xs font-semibold uppercase tracking-wider text-gray-300">
           Explorer
         </h2>
         <button
@@ -122,7 +122,7 @@ export default function Sidebar() {
             className="flex items-center justify-between"
             style={{ padding: "6px 12px" }}
           >
-            <h3 className="text-[11px] font-semibold uppercase tracking-widest text-gray-300">
+            <h3 className="select-none text-[11px] font-semibold uppercase tracking-widest text-gray-300">
               Folders
             </h3>
             <button
@@ -164,7 +164,7 @@ export default function Sidebar() {
         {/* Tags */}
         <div>
           <div style={{ padding: "6px 12px" }}>
-            <h3 className="text-[11px] font-semibold uppercase tracking-widest text-gray-300">
+            <h3 className="select-none text-[11px] font-semibold uppercase tracking-widest text-gray-300">
               Tags
             </h3>
           </div>
