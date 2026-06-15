@@ -1,20 +1,38 @@
 import { create } from "zustand";
-import { DialogType, ToastMessage } from "../types/api";
+import { DialogType, ToastMessage, ViewMode } from "../types/api";
+
+export interface ContextMenuState {
+  x: number;
+  y: number;
+  path: string;
+  isDir: boolean;
+  contextType?: "file" | "project";
+  projectName?: string;
+}
 
 interface UIState {
   sidebarOpen: boolean;
   activeDialog: DialogType;
   dialogData: unknown;
   toasts: ToastMessage[];
-  contextMenu: { x: number; y: number; path: string; isDir: boolean } | null;
+  contextMenu: ContextMenuState | null;
+  viewMode: ViewMode;
 
   toggleSidebar: () => void;
   openDialog: (type: DialogType, data?: unknown) => void;
   closeDialog: () => void;
   addToast: (toast: Omit<ToastMessage, "id">) => void;
   removeToast: (id: string) => void;
-  openContextMenu: (x: number, y: number, path: string, isDir: boolean) => void;
+  openContextMenu: (
+    x: number,
+    y: number,
+    path: string,
+    isDir: boolean,
+    contextType?: "file" | "project",
+    projectName?: string,
+  ) => void;
   closeContextMenu: () => void;
+  setViewMode: (mode: ViewMode) => void;
 }
 
 let toastCounter = 0;
@@ -25,6 +43,7 @@ export const useUIStore = create<UIState>((set) => ({
   dialogData: null,
   toasts: [],
   contextMenu: null,
+  viewMode: "documents",
 
   toggleSidebar: () => set((s) => ({ sidebarOpen: !s.sidebarOpen })),
 
@@ -44,7 +63,10 @@ export const useUIStore = create<UIState>((set) => ({
 
   removeToast: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 
-  openContextMenu: (x, y, path, isDir) => set({ contextMenu: { x, y, path, isDir } }),
+  openContextMenu: (x, y, path, isDir, contextType, projectName) =>
+    set({ contextMenu: { x, y, path, isDir, contextType, projectName } }),
 
   closeContextMenu: () => set({ contextMenu: null }),
+
+  setViewMode: (mode) => set({ viewMode: mode }),
 }));

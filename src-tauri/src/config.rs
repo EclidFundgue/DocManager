@@ -14,6 +14,7 @@ pub struct WindowBounds {
 pub struct AppConfig {
     pub version: String,
     pub library_path: Option<String>,
+    pub project_path: Option<String>,
     pub typora_path: Option<String>,
     pub window_bounds: Option<WindowBounds>,
     pub show_hidden_files: bool,
@@ -28,6 +29,7 @@ impl Default for AppConfig {
         Self {
             version: "1".to_string(),
             library_path: None,
+            project_path: None,
             typora_path: None,
             window_bounds: Some(WindowBounds {
                 x: 100,

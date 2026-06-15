@@ -8,6 +8,7 @@ export interface WindowBounds {
 export interface AppConfig {
   version: string;
   library_path: string | null;
+  project_path: string | null;
   typora_path: string | null;
   window_bounds: WindowBounds | null;
   show_hidden_files: boolean;
@@ -20,6 +21,7 @@ export interface AppConfig {
 export const DEFAULT_CONFIG: AppConfig = {
   version: "1",
   library_path: null,
+  project_path: null,
   typora_path: null,
   window_bounds: { x: 100, y: 100, width: 1280, height: 860 },
   show_hidden_files: false,

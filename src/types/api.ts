@@ -6,7 +6,12 @@ export type DialogType =
   | "move"
   | "editTags"
   | "confirmDelete"
+  | "newProject"
+  | "renameProject"
+  | "editProjectTags"
   | null;
+
+export type ViewMode = "documents" | "projects";
 
 export interface ToastMessage {
   id: string;

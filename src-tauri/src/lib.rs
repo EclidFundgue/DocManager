@@ -2,6 +2,7 @@ pub mod config;
 pub mod documents;
 pub mod errors;
 pub mod file_ops;
+pub mod projects;
 pub mod tags;
 pub mod tree;
 pub mod typora;
@@ -41,6 +42,11 @@ pub fn run() {
             tree::get_directory_tree_command,
             tags::get_all_tags_command,
             tags::set_tags_command,
+            projects::scan_projects_command,
+            projects::create_project_command,
+            projects::rename_project_command,
+            projects::get_project_tags_command,
+            projects::set_project_tags_command,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Document Manager");

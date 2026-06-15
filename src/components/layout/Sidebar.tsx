@@ -1,31 +1,72 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDocumentStore } from "../../stores/documentStore";
+import { useProjectStore } from "../../stores/projectStore";
 import { useUIStore } from "../../stores/uiStore";
 import { useConfigStore } from "../../stores/configStore";
 import FileTree from "../tree/FileTree";
 import TagList from "../tags/TagList";
 
 export default function Sidebar() {
-  const { tree, setCurrentDir, fetchTree, fetchDocuments, fetchTags } =
+  const { tree, tags, fetchTree, fetchDocuments, fetchTags, filterTags, toggleTagFilter } =
     useDocumentStore();
-  const { toggleSidebar } = useUIStore();
+  const {
+    projectTree,
+    projectTags,
+    filterTags: projectFilterTags,
+    toggleTagFilter: toggleProjectTagFilter,
+    fetchProjects,
+    fetchProjectTree,
+    fetchProjectTags,
+  } = useProjectStore();
+  const { viewMode, setViewMode, toggleSidebar } = useUIStore();
   const { config } = useConfigStore();
   const [refreshing, setRefreshing] = useState(false);
 
+  const isDocuments = viewMode === "documents";
+  const isProjects = viewMode === "projects";
+
+  // Load project sidebar data when switching to project mode
+  useEffect(() => {
+    if (viewMode === "projects" && config.project_path) {
+      Promise.all([
+        fetchProjects(config.project_path),
+        fetchProjectTree(config.project_path),
+        fetchProjectTags(config.project_path),
+      ]).catch(() => {});
+    }
+  }, [viewMode, config.project_path, fetchProjects, fetchProjectTree, fetchProjectTags]);
+
   async function handleRefresh() {
-    const libPath = config.library_path;
-    if (!libPath) return;
-    setRefreshing(true);
-    try {
-      await Promise.all([
-        fetchTree(libPath),
-        fetchDocuments(libPath),
-        fetchTags(libPath),
-      ]);
-    } finally {
-      setRefreshing(false);
+    if (isDocuments) {
+      const libPath = config.library_path;
+      if (!libPath) return;
+      setRefreshing(true);
+      try {
+        await Promise.all([
+          fetchTree(libPath),
+          fetchDocuments(libPath),
+          fetchTags(libPath),
+        ]);
+      } finally {
+        setRefreshing(false);
+      }
+    } else {
+      const projPath = config.project_path;
+      if (!projPath) return;
+      setRefreshing(true);
+      try {
+        await Promise.all([
+          fetchProjects(projPath),
+          fetchProjectTree(projPath),
+          fetchProjectTags(projPath),
+        ]);
+      } finally {
+        setRefreshing(false);
+      }
     }
   }
+
+  const displayTree = isDocuments ? tree : projectTree;
 
   return (
     <div className="flex w-[260px] shrink-0 flex-col border-r border-gray-700 bg-gray-800/50">
@@ -46,6 +87,30 @@ export default function Sidebar() {
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
+        </button>
+      </div>
+
+      {/* Mode switch tabs */}
+      <div className="flex border-b border-gray-700">
+        <button
+          onClick={() => setViewMode("documents")}
+          className={`flex-1 py-3 text-[13px] font-semibold tracking-wide transition-colors ${
+            isDocuments
+              ? "border-b-2 border-blue-500 text-blue-400"
+              : "text-gray-500 hover:text-gray-300"
+          }`}
+        >
+          文档管理
+        </button>
+        <button
+          onClick={() => setViewMode("projects")}
+          className={`flex-1 py-3 text-[13px] font-semibold tracking-wide transition-colors ${
+            isProjects
+              ? "border-b-2 border-blue-500 text-blue-400"
+              : "text-gray-500 hover:text-gray-300"
+          }`}
+        >
+          项目管理
         </button>
       </div>
 
@@ -81,11 +146,11 @@ export default function Sidebar() {
               </svg>
             </button>
           </div>
-          {tree && (
+          {displayTree && (
             <FileTree
-              node={tree}
+              node={displayTree}
               depth={0}
-              onSelect={(path) => setCurrentDir(path)}
+              onSelect={(path) => useDocumentStore.getState().setCurrentDir(path)}
             />
           )}
         </div>
@@ -103,7 +168,19 @@ export default function Sidebar() {
               Tags
             </h3>
           </div>
-          <TagList />
+          {isDocuments ? (
+            <TagList
+              tags={tags}
+              activeTags={filterTags}
+              onToggleTag={toggleTagFilter}
+            />
+          ) : (
+            <TagList
+              tags={projectTags}
+              activeTags={projectFilterTags}
+              onToggleTag={toggleProjectTagFilter}
+            />
+          )}
         </div>
       </div>
     </div>

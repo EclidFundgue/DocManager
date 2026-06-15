@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useUIStore } from "../../stores/uiStore";
 import { useDocumentStore } from "../../stores/documentStore";
+import { useProjectStore } from "../../stores/projectStore";
 import { invokeCmd } from "../../lib/invoke";
 import type { DialogType, ToastMessage } from "../../types/api";
 
@@ -128,7 +129,7 @@ export default function ContextMenu() {
 
   if (!contextMenu) return null;
 
-  const { x, y, path, isDir } = contextMenu;
+  const { x, y, path, isDir, contextType, projectName } = contextMenu;
 
   // Adjust position so menu doesn't go off-screen
   const menuWidth = 240;
@@ -177,13 +178,72 @@ export default function ContextMenu() {
     },
   ];
 
-  const items = isDir
-    ? sharedItems
-    : [
-        ...fileOnlyItems,
-        { label: "", action: () => {}, separator: true } as MenuItem,
-        ...sharedItems,
-      ];
+  // Project context menu — only project-specific items, no delete
+  const projectItems: MenuItem[] = [
+    {
+      label: "Open in Typora",
+      shortcut: "Enter",
+      action: async () => {
+        try {
+          await invokeCmd("open_in_typora", { path: `${path}\\README.md` });
+        } catch (e) {
+          addToast({ type: "error", message: `Failed to open: ${e}` });
+        }
+      },
+    },
+    {
+      label: "Rename Project",
+      action: () =>
+        openDialog("renameProject", { path, name: projectName || "" }),
+    },
+    {
+      label: "Edit Tags",
+      action: () => {
+        const project = useProjectStore
+          .getState()
+          .projects.find((p) => p.path === path);
+        openDialog("editProjectTags", {
+          path,
+          name: projectName || "",
+          tags: project?.tags || [],
+        });
+      },
+    },
+    { label: "", action: () => {}, separator: true },
+    {
+      label: "Copy Path",
+      shortcut: "Ctrl+Shift+C",
+      action: async () => {
+        try {
+          await invokeCmd("copy_path_to_clipboard", { path });
+          addToast({ type: "success", message: "Path copied to clipboard" });
+        } catch (e) {
+          addToast({ type: "error", message: `Failed to copy: ${e}` });
+        }
+      },
+    },
+    {
+      label: "Open in Explorer",
+      action: async () => {
+        try {
+          await invokeCmd("reveal_in_explorer", { path });
+        } catch (e) {
+          addToast({ type: "error", message: `Failed to open: ${e}` });
+        }
+      },
+    },
+  ];
+
+  const items =
+    contextType === "project"
+      ? projectItems
+      : isDir
+        ? sharedItems
+        : [
+            ...fileOnlyItems,
+            { label: "", action: () => {}, separator: true } as MenuItem,
+            ...sharedItems,
+          ];
 
   return (
     <div

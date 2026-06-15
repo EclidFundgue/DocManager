@@ -11,8 +11,9 @@ pub struct TreeNode {
     pub doc_count: Option<usize>,
 }
 
-/// Build a recursive directory tree
-pub fn get_directory_tree(root_path: &Path) -> Result<TreeNode, AppError> {
+/// Build a recursive directory tree.
+/// When `show_all_files` is true, all files are included (not just markdown).
+pub fn get_directory_tree(root_path: &Path, show_all_files: bool) -> Result<TreeNode, AppError> {
     let name = root_path
         .file_name()
         .unwrap_or_default()
@@ -27,11 +28,15 @@ pub fn get_directory_tree(root_path: &Path) -> Result<TreeNode, AppError> {
         doc_count: Some(0),
     };
 
-    build_tree(root_path, &mut node)?;
+    build_tree(root_path, &mut node, show_all_files)?;
     Ok(node)
 }
 
-fn build_tree(parent_path: &Path, parent_node: &mut TreeNode) -> Result<(), AppError> {
+fn build_tree(
+    parent_path: &Path,
+    parent_node: &mut TreeNode,
+    show_all_files: bool,
+) -> Result<(), AppError> {
     let entries = match std::fs::read_dir(parent_path) {
         Ok(entries) => entries,
         Err(_) => return Ok(()),
@@ -74,12 +79,12 @@ fn build_tree(parent_path: &Path, parent_node: &mut TreeNode) -> Result<(), AppE
                 children: Vec::new(),
                 doc_count: Some(0),
             };
-            build_tree(&path, &mut child)?;
+            build_tree(&path, &mut child, show_all_files)?;
             if let Some(ref dc) = child.doc_count {
                 md_count += dc;
             }
             dirs.push(child);
-        } else if is_markdown(&path) {
+        } else if show_all_files || is_markdown(&path) {
             md_count += 1;
             files.push(TreeNode {
                 name,
@@ -110,10 +115,13 @@ fn is_markdown(path: &Path) -> bool {
 }
 
 #[tauri::command]
-pub fn get_directory_tree_command(path: String) -> Result<TreeNode, AppError> {
+pub fn get_directory_tree_command(
+    path: String,
+    show_all_files: Option<bool>,
+) -> Result<TreeNode, AppError> {
     let root = Path::new(&path);
     if !root.exists() {
         return Err(AppError::NotFound(format!("Path not found: {}", path)));
     }
-    get_directory_tree(root)
+    get_directory_tree(root, show_all_files.unwrap_or(false))
 }
