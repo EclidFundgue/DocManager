@@ -67,7 +67,7 @@ pub fn scan_documents(
             documents.retain(|doc| {
                 filter_tags
                     .iter()
-                    .any(|ft| doc.tags.iter().any(|t| t.eq_ignore_ascii_case(ft)))
+                    .all(|ft| doc.tags.iter().any(|t| t.eq_ignore_ascii_case(ft)))
             });
         }
     }
