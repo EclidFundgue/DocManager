@@ -1,16 +1,4 @@
 /**
- * Format a file size in human-readable form
- */
-export function formatFileSize(bytes: number): string {
-  if (bytes === 0) return "0 B";
-  const units = ["B", "KB", "MB", "GB", "TB"];
-  const k = 1024;
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-  const size = (bytes / Math.pow(k, i)).toFixed(i === 0 ? 0 : 1);
-  return `${size} ${units[i]}`;
-}
-
-/**
  * Format an ISO 8601 date string to a readable format
  */
 export function formatDate(isoString: string): string {

@@ -4,7 +4,6 @@ export interface DocumentMeta {
   relative_path: string;
   extension: string;
   is_directory: boolean;
-  size: number;
   created: string;
   modified: string;
   tags: string[];
