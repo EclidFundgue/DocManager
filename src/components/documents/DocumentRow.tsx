@@ -58,11 +58,8 @@ export default function DocumentRow({
         {/* Name and meta */}
         <div className="min-w-0 flex-1">
           <p className="truncate text-[13px] font-medium text-gray-100">
-            {doc.title || doc.name}
+            {doc.name}
           </p>
-          {doc.title && (
-            <p className="truncate text-[11px] text-gray-400">{doc.name}</p>
-          )}
 
           {/* Tags */}
           {doc.tags.length > 0 && (

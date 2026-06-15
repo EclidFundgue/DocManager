@@ -1,4 +1,4 @@
-use crate::documents::{parse_frontmatter, Frontmatter};
+use crate::documents::parse_frontmatter;
 use crate::errors::AppError;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -112,7 +112,7 @@ fn collect_tags(
             .map(|e| e.eq_ignore_ascii_case("md"))
             .unwrap_or(false)
         {
-            if let Ok(Frontmatter { tags, .. }) = parse_frontmatter(&path) {
+            if let Ok(tags) = parse_frontmatter(&path) {
                 for tag in tags {
                     *tag_counts.entry(tag).or_insert(0) += 1;
                 }

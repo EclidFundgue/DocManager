@@ -64,7 +64,6 @@ export default function AppShell() {
     return (
       doc.name.toLowerCase().includes(q) ||
       doc.relative_path.toLowerCase().includes(q) ||
-      (doc.title && doc.title.toLowerCase().includes(q)) ||
       doc.tags.some((t) => t.toLowerCase().includes(q))
     );
   });

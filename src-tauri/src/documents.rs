@@ -13,26 +13,10 @@ pub struct DocumentMeta {
     pub created: String,
     pub modified: String,
     pub tags: Vec<String>,
-    pub title: Option<String>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone)]
-pub struct Frontmatter {
-    pub tags: Vec<String>,
-    pub title: Option<String>,
-}
-
-/// Parse YAML frontmatter from a markdown file.
-/// Expects:
-/// ```markdown
-/// ---
-/// title: My Document
-/// tags:
-///   - tag1
-///   - tag2
-/// ---
-/// ```
-pub fn parse_frontmatter(path: &Path) -> Result<Frontmatter, AppError> {
+/// Parse YAML frontmatter from a markdown file, returning only the tags list.
+pub fn parse_frontmatter(path: &Path) -> Result<Vec<String>, AppError> {
     let content = std::fs::read_to_string(path)?;
 
     // Check if file starts with "---\n" or "---\r\n"
@@ -41,34 +25,21 @@ pub fn parse_frontmatter(path: &Path) -> Result<Frontmatter, AppError> {
     } else if let Some(rest) = content.strip_prefix("---\r\n") {
         rest
     } else {
-        return Ok(Frontmatter {
-            tags: vec![],
-            title: None,
-        });
+        return Ok(vec![]);
     };
 
     // Find the closing "---"
     let end_marker = if let Some(pos) = rest.find("\n---") {
         pos
     } else {
-        return Ok(Frontmatter {
-            tags: vec![],
-            title: None,
-        });
+        return Ok(vec![]);
     };
 
     let yaml_str = &rest[..end_marker];
 
     // Parse YAML
     let value: serde_yaml::Value = serde_yaml::from_str(yaml_str)?;
-
-    let tags = extract_tags(&value);
-    let title = value
-        .get("title")
-        .and_then(|v| v.as_str())
-        .map(|s| s.to_string());
-
-    Ok(Frontmatter { tags, title })
+    Ok(extract_tags(&value))
 }
 
 fn extract_tags(value: &serde_yaml::Value) -> Vec<String> {
@@ -145,10 +116,7 @@ fn scan_dir(
                 .to_string_lossy()
                 .to_string();
 
-            let fm = parse_frontmatter(&path).unwrap_or(Frontmatter {
-                tags: vec![],
-                title: None,
-            });
+            let tags = parse_frontmatter(&path).unwrap_or_default();
 
             let created = format_time(metadata.created().ok());
             let modified = format_time(metadata.modified().ok());
@@ -162,8 +130,7 @@ fn scan_dir(
                 size: metadata.len(),
                 created,
                 modified,
-                tags: fm.tags,
-                title: fm.title,
+                tags,
             });
         }
     }

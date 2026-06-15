@@ -8,7 +8,6 @@ export interface DocumentMeta {
   created: string;
   modified: string;
   tags: string[];
-  title: string | null;
 }
 
 export interface TagCount {

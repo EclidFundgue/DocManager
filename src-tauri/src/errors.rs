@@ -8,9 +8,6 @@ pub enum AppError {
     #[error("File I/O error: {0}")]
     Io(String),
 
-    #[error("Frontmatter parse error: {0}")]
-    FrontmatterParse(String),
-
     #[error("YAML error: {0}")]
     Yaml(String),
 
