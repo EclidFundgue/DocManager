@@ -17,7 +17,10 @@ export default defineConfig(async () => ({
             }
             : undefined,
         watch: {
-            ignored: ["**/src-tauri/**"],
+            // Ignore testdata so that runtime file mutations (e.g. editing
+            // project tags, creating documents) don't trigger Vite HMR full
+            // page reloads during development.
+            ignored: ["**/src-tauri/**", "**/testdata/**"],
         },
     },
 }));

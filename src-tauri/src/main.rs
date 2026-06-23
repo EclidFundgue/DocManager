@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    document_manager_lib::run()
+    docmanager_lib::run()
 }

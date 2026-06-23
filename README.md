@@ -1,4 +1,4 @@
-# Document Manager
+# DocManager
 
 A lightweight Windows desktop app for managing a personal Markdown document library. Built with Tauri v2 + React + TypeScript + Tailwind CSS.
 

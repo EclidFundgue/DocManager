@@ -10,7 +10,7 @@ function LoadingScreen() {
     <div className="flex h-screen w-screen items-center justify-center bg-gray-900">
       <div className="flex flex-col items-center" style={{ gap: "16px" }}>
         <div className="h-10 w-10 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
-        <p className="text-sm text-gray-300">Loading Document Manager...</p>
+        <p className="text-sm text-gray-300">Loading DocManager...</p>
       </div>
     </div>
   );

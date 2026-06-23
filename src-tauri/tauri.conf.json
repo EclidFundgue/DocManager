@@ -1,8 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/nicedoc/tauri/v2.0.0/crates/tauri-utils/schema.json",
-  "productName": "Document Manager",
+  "productName": "DocManager",
   "version": "0.4.0",
-  "identifier": "com.documentmanager.desktop",
+  "identifier": "com.docmanager.desktop",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:1420",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Document Manager",
+        "title": "DocManager",
         "width": 1280,
         "height": 720,
         "minWidth": 900,

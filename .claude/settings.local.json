@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(winget install *)",
-      "Bash(choco install *)"
+      "Bash(choco install *)",
+      "Bash(D:/softwares/miniconda3/envs/b/python.exe d:/doc/docs/Encodings/scripts/download_figures.py)"
     ]
   }
 }

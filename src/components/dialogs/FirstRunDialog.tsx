@@ -110,7 +110,7 @@ export default function FirstRunDialog({ isOpen }: FirstRunDialogProps) {
         {/* Header */}
         <div className="text-center">
           <h1 className="text-2xl font-bold text-white">
-            Welcome to Document Manager
+            Welcome to DocManager
           </h1>
           <p className="text-sm text-gray-300" style={{ marginTop: "12px" }}>
             Let's set up a few things before we get started.
